@@ -1,0 +1,8 @@
+{
+  "intakeEndpoint": "",
+  "repos": {
+    "addio": "LocalPaperAI/addioCable-HyundaiCarplay",
+    "tools": "LocalPaperAI/ioniqApp",
+    "luce": "LocalPaperAI/luce"
+  }
+}

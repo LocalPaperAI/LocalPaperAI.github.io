@@ -1,0 +1,17 @@
+{
+  // Cloudflare Worker relay for zero-GitHub-account bug reports & feature requests
+  // Secret required: `npx wrangler secret put GITHUB_TOKEN` (fine-grained PAT with Issues: Read/Write on LocalPaperAI)
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "localpaperai-intake",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://localpaperai.github.io,http://localhost:8080,http://127.0.0.1:8080",
+    "GITHUB_OWNER": "LocalPaperAI"
+  }
+}
