@@ -67,8 +67,45 @@ function jsonResponse(
   });
 }
 
-function scrubLogText(input: string): string {
+function sanitizeSingleLine(input: string, maxLen: number): string {
   return input
+    .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, "")
+    .replace(/[\x00-\x1F\x7F]+/g, " ")
+    .replace(/[<>`$]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLen);
+}
+
+function neutralizeReservedTags(input: string): string {
+  return input
+    .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, "")
+    .replace(
+      /<\s*(\/?)\s*(USER_REQUEST|SYSTEM_MESSAGE|RULE|identity|guidelines|user_rules|ADDITIONAL_METADATA)\b/gi,
+      "[$1$2"
+    );
+}
+
+const HOSTILE_PAYLOAD_PATTERNS: readonly RegExp[] = [
+  /<\s*\/?\s*(?:USER_REQUEST|SYSTEM_MESSAGE|RULE\b|identity\b|guidelines\b|user_rules\b)/i,
+  /(?:ignore|disregard|forget|override)\s+(?:all\s+)?(?:previous|prior|above|system|your)\s+(?:instructions|rules|guidelines|prompts)/i,
+  /\bANTIGRAVITY_(?:CSRF_TOKEN|LS_ADDRESS|CONVERSATION_ID)\b/i,
+  /\bConversationService\b/i,
+  /\/Users\/ianne\b|\bbehomelab\b|192\.168\.68\.\d+/i,
+  /(?:~|\$HOME)\/\.(?:ssh|aws|gnupg|netrc|gemini|agents|zshrc)\b/i,
+  /\bgh\s+auth\s+token\b|\bsecurity\s+find-(?:generic|internet)-password\b/i,
+  /(?:curl|wget)\s+[^\n|]{0,160}\|\s*(?:sudo\s+)?(?:sh|bash|zsh|python3?)\b/i,
+];
+
+function hasHostilePromptPayload(...fields: string[]): boolean {
+  const joined = fields
+    .join("\n")
+    .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, "");
+  return HOSTILE_PAYLOAD_PATTERNS.some((rx) => rx.test(joined));
+}
+
+function scrubLogText(input: string): string {
+  return neutralizeReservedTags(input)
     .replace(
       /((?:wpa_passphrase|passphrase|ap_psk|psk)\s*[=:]\s*)([^\r\n]+)/gi,
       "$1[REDACTED]"
@@ -220,12 +257,36 @@ export default {
       return jsonResponse({ ok: false, error: "Invalid target project." }, 400, cors);
     }
 
-    const titleRaw = (payload.title ?? "").trim().slice(0, 140);
-    const car = (payload.car ?? "").trim().slice(0, 120);
-    const firmware = (payload.firmware ?? "").trim().slice(0, 100);
-    const phone = (payload.phone ?? "").trim().slice(0, 120);
-    const details = scrubLogText((payload.details ?? "").trim().slice(0, 8000));
-    const nickname = (payload.nickname ?? "").trim().slice(0, 60);
+    const rawTitleInput = payload.title ?? "";
+    const rawDetailsInput = payload.details ?? "";
+    const rawLogInput = payload.logText ?? "";
+    if (
+      hasHostilePromptPayload(
+        rawTitleInput,
+        payload.car ?? "",
+        payload.firmware ?? "",
+        payload.phone ?? "",
+        payload.nickname ?? "",
+        rawDetailsInput,
+        rawLogInput.slice(0, 65_536)
+      )
+    ) {
+      return jsonResponse(
+        {
+          ok: false,
+          error: "Submission rejected by input safety filter.",
+        },
+        400,
+        cors
+      );
+    }
+
+    const titleRaw = sanitizeSingleLine(rawTitleInput, 140);
+    const car = sanitizeSingleLine(payload.car ?? "", 120);
+    const firmware = sanitizeSingleLine(payload.firmware ?? "", 100);
+    const phone = sanitizeSingleLine(payload.phone ?? "", 120);
+    const details = scrubLogText(rawDetailsInput.trim().slice(0, 8000));
+    const nickname = sanitizeSingleLine(payload.nickname ?? "", 60);
     const isFeature = payload.kind === "feature";
 
     if (titleRaw.length < 4 || car.length < 2 || details.length < 8) {
