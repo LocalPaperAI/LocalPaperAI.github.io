@@ -1,54 +1,102 @@
 /*
- * LocalPaperAI: Night-Drive Editorial Monograph
- * Live Lab / Engineering feed, filterable Bugs & Feature Requests board,
- * OEM night illumination, real 1920x720 screenshot switcher, and Quick-Flash Dock.
+ * LocalPaperAI: Editorial Monograph (Day Default + Dark Mode + Guided Diagnostics)
  */
 (function () {
   "use strict";
 
   var SCREENS = {
     wireless: {
-      nightSrc: "assets/screens/tab-wireless.png",
-      daySrc: "assets/screens/tab-wireless.png",
+      src: "assets/screens/tab-wireless.png",
       tag: "01 / CarPlay & SSH (v2.9.0)",
       text: "5 GHz wireless CarPlay & Android Auto, Apple/Google Maps EV battery routing (kWh & CCS2/NACS), and Cluster/HUD TBT filter."
     },
     split: {
-      nightSrc: "assets/screens/split-ev-dark.jpg",
-      daySrc: "assets/screens/split-ev.jpg",
+      src: "assets/screens/split-ev-dark.jpg",
       tag: "02 / Split-Screen EV Telemetry",
       text: "Real-time traction kW, per-km consumption bar graph, HV & 12V battery state, and cell temperatures beside Maps or Media."
     },
     vehicle: {
-      nightSrc: "assets/screens/tab-vehicle.png",
-      daySrc: "assets/screens/tab-vehicle.png",
+      src: "assets/screens/tab-vehicle.png",
       tag: "03 / 800V Preconditioning & Controls",
       text: "Manual 1-tap and Google/Apple Maps automatic DC fast-charger battery heating, ISLA chime mute, HUD brightness, and Star (★) remap."
     },
     climate: {
-      nightSrc: "assets/screens/tab-climate.png",
-      daySrc: "assets/screens/tab-climate.png",
+      src: "assets/screens/tab-climate.png",
       tag: "04 / Cold-Start & Bluelink Climate",
       text: "Automatic heated or ventilated seats and steering wheel on cold ignition and during Bluelink remote climatization."
     },
     home: {
-      nightSrc: "assets/screens/home-dark.png",
+      src: "assets/screens/home-dark.png",
       fallbackSrc: "assets/screens/home-grid.jpg",
-      daySrc: "assets/screens/home-grid.jpg",
       tag: "05 / Native Factory Home Grid",
       text: "IONIQ Control and on-screen Terminal tiles mounted cleanly into Hyundai eco3.0, Kia new2.0, and Genesis Home screens."
     },
     tools: {
-      nightSrc: "assets/screens/tab-tools.png",
-      daySrc: "assets/screens/terminal-day.jpg",
+      src: "assets/screens/tab-tools.png",
       tag: "06 / Tools, CAN Logger & On-Screen Terminal",
       text: "1-tap Export All to USB, live boot & service logs, CAN bus logger, custom boot logos, and full touch Terminal."
     },
     settings: {
-      nightSrc: "assets/screens/tab-settings.png",
-      daySrc: "assets/screens/tab-settings.png",
+      src: "assets/screens/tab-settings.png",
       tag: "07 / Settings, Languages & OEM Themes",
       text: "9 built-in languages (EN, IT, DE, FR, ES, SV, PL, SK, TR) and automatic Hyundai, Kia, and Genesis Day/Night palettes."
+    }
+  };
+
+  var SYMPTOM_GUIDES = {
+    wireless: {
+      repo: "addioCable-HyundaiCarplay",
+      label: "Wireless CarPlay / Android Auto connection or Wi-Fi",
+      badge: "LOG RECOMMENDED",
+      badgeCls: "needed",
+      file: "Attach addioCable-bugreport.txt",
+      text: "Export logs right after the disconnect or connection failure happens (before rebooting the screen if possible) so the live 5 GHz Wi-Fi and Bluetooth handshake trace is preserved.",
+      placeholder: "Describe whether wireless CarPlay or Android Auto failed to connect or dropped mid-drive, and what appeared on screen..."
+    },
+    audio: {
+      repo: "addioCable-HyundaiCarplay",
+      label: "Audio skip, stutter, or echo",
+      badge: "LOG RECOMMENDED",
+      badgeCls: "needed",
+      file: "Attach addioCable-bugreport.txt after the drive",
+      text: "Export logs at the end of a drive where you heard audio skips and note roughly how many minutes into the drive it happened. The report includes cpaac-run.log frame and buffer timing counters.",
+      placeholder: "Mention which music/podcast app was playing, whether navigation voice was active, and roughly how many minutes into the drive skips occurred..."
+    },
+    hud: {
+      repo: "addioCable-HyundaiCarplay",
+      label: "Cluster / AR-HUD directions or Now Playing",
+      badge: "LOG RECOMMENDED",
+      badgeCls: "needed",
+      file: "Start a route first, then export bugreport.txt",
+      text: "Start active turn-by-turn guidance in Apple Maps, Google Maps, or ABRP, wait ~15 seconds while the cluster or HUD symptom is visible, then tap Export All to USB.",
+      placeholder: "Which navigation app (Apple Maps, Google Maps, ABRP, Waze) were you using, and what did the instrument cluster / HUD display?"
+    },
+    ev: {
+      repo: "ioniqApp",
+      label: "800V Preconditioning, Climate, Seats, or EV Split-Screen",
+      badge: "LOG + OPTIONAL CAN TRACE",
+      badgeCls: "can",
+      file: "Attach ioniqApp-bugreport.txt (turn on CAN Logger for missing values)",
+      text: "Standard logs cover preconditioning, Bluelink climate, and auto-heat. If a battery temperature, kW, or 12V reading is missing on your trim, record 60 seconds in Tools & Logs → CAN Logger before tapping Export All to USB.",
+      placeholder: "Which tile, temperature, or climate action did not behave as expected, and was the car driving, parked, or fast-charging?"
+    },
+    install: {
+      repo: "addioCable-HyundaiCarplay",
+      label: "USB stick refused to install or did not start",
+      badge: "ATTACH INSTALL.LOG",
+      badgeCls: "needed",
+      file: "Attach INSTALL.log from the root of your USB stick",
+      text: "Plug the install USB stick into your computer and pick INSTALL.log (or CONTROL.log) from the top folder. If no log file was created on the stick, confirm payload.sh sits directly in the USB root and ERIS/SINON is active.",
+      placeholder: "Did an installation popup appear on the car screen, or did preflight report an unsupported firmware hash?"
+    },
+    ui: {
+      repo: "ioniqApp",
+      label: "Touchscreen layout, translation, or button behavior",
+      badge: "LOG OPTIONAL",
+      badgeCls: "optional",
+      file: "No log file needed for visual or translation issues",
+      text: "You can submit right away without attaching a file: just mention which tab, language, and setting you tapped. Attach ioniqApp-bugreport.txt only if a toggle failed to save.",
+      placeholder: "Which tab, language, or physical button (Star, MAP, MODE) was involved, and what happened when you tapped it?"
     }
   };
 
@@ -58,7 +106,7 @@
       shortName: "IONIQ 6",
       name: "Hyundai IONIQ 6",
       meta: "CE_E / 260128, 260820",
-      theme: "hyundai",
+      brand: "hyundai",
       warn: false,
       noteTitle: "Hyundai IONIQ 6 (Car-Verified)",
       note: "Road-verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, CarPlay Ultra, cluster & AR-HUD turn-by-turn, Now Playing artwork, 800V preconditioning, auto-heat, and CAN-FD EV telemetry."
@@ -68,7 +116,7 @@
       shortName: "IONIQ 5",
       name: "Hyundai IONIQ 5",
       meta: "NE_E / 260128, 260820",
-      theme: "hyundai",
+      brand: "hyundai",
       warn: false,
       noteTitle: "Hyundai IONIQ 5 Gen5W_L (Car-Verified)",
       note: "Road-verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, CarPlay Ultra, AR-HUD + cluster turn-by-turn, Apple Maps EV routing, 800V preconditioning, and EV dashboard."
@@ -78,7 +126,7 @@
       shortName: "EV6",
       name: "Kia EV6 (built-in Wi-Fi)",
       meta: "CV / 260128, 260820",
-      theme: "kia",
+      brand: "kia",
       warn: false,
       noteTitle: "Kia EV6 Wi-Fi Equipped (Car-Verified)",
       note: "Road-verified on 260128 and 260820: Wireless CarPlay & Android Auto, cluster + AR-HUD turn-by-turn, Kia UI palette, 800V battery preconditioning, and split-screen EV telemetry."
@@ -88,7 +136,7 @@
       shortName: "EV6 USB Wi-Fi",
       name: "Kia EV6 (no built-in Wi-Fi)",
       meta: "vbtd-63 + USB Wi-Fi",
-      theme: "kia",
+      brand: "kia",
       warn: true,
       noteTitle: "Kia EV6 without internal Wi-Fi (vbtd-63)",
       note: "Car-verified on 260128 & 260820 with a 5 GHz USB Wi-Fi adapter (TP-Link Archer T3U or T2U) plugged through an unpowered USB 2.0 data hub. Without the adapter inserted, wired projection stays 100% stock."
@@ -98,7 +146,7 @@
       shortName: "Inster",
       name: "Hyundai Inster / Casper",
       meta: "AX_E / 260128, 260820",
-      theme: "hyundai",
+      brand: "hyundai",
       warn: false,
       noteTitle: "Hyundai Inster / Casper Electric (Car-Verified)",
       note: "Road-verified on 260128 and 260820: Wireless CarPlay & Android Auto, 2D cluster turn-by-turn, Inster 0x558/0x227 battery preconditioning, and 2D M-CAN EV telemetry."
@@ -108,7 +156,7 @@
       shortName: "Kona EV",
       name: "Hyundai Kona Electric",
       meta: "OS_E_PE / 260128, 260820",
-      theme: "hyundai",
+      brand: "hyundai",
       warn: false,
       noteTitle: "Hyundai Kona Electric MY21-23 (Car-Verified)",
       note: "Road-verified on 260128 and 260820: Wireless projection, cluster turn-by-turn, and full 2D M-CAN EV telemetry (HV SoC, range, traction/climate/battery-care kW, outside °C, and 12V SoC)."
@@ -118,7 +166,7 @@
       shortName: "Tucson",
       name: "Hyundai Tucson (NX4)",
       meta: "NX4 / 260128, 260820",
-      theme: "hyundai",
+      brand: "hyundai",
       warn: false,
       noteTitle: "Hyundai Tucson NX4 (Car-Verified)",
       note: "Road-verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, 3Gen digital cluster turn-by-turn (Apple Maps, Google Maps & ABRP), Now Playing, and automatic ICE/HEV IONIQ Tools mode."
@@ -128,7 +176,7 @@
       shortName: "Elantra / i30",
       name: "Hyundai Elantra / i30 Sedan",
       meta: "CN7_PE / 260128, 260820",
-      theme: "hyundai",
+      brand: "hyundai",
       warn: false,
       noteTitle: "Hyundai Elantra / i30 Sedan CN7_PE (Car-Verified)",
       note: "Road-verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, cluster turn-by-turn, Now Playing, and IONIQ Tools (automatic ICE/HEV profile)."
@@ -138,7 +186,7 @@
       shortName: "Sportage",
       name: "Kia Sportage (NQ5)",
       meta: "260128, 260820, 260319 Beta",
-      theme: "kia",
+      brand: "kia",
       warn: true,
       noteTitle: "Kia Sportage NQ5",
       note: "Firmware 260128 and 260820 run on Stable; firmware 260319 is supported on the Beta track while final road-test sign-off completes."
@@ -148,7 +196,7 @@
       shortName: "Genesis",
       name: "Genesis GV60 / G80 (S5W_L)",
       meta: "JW1, RG3 / 260128, 260820",
-      theme: "genesis",
+      brand: "genesis",
       warn: false,
       noteTitle: "Genesis GV60 / G80 & Other S5W_L Units",
       note: "Includes native Genesis Champagne Bronze UI theme and JW1 GV60 boot-logo support on Beta (v2.9.0-beta6+). Preflight verifies exact binary hashes first and exits untouched if unsupported."
@@ -213,12 +261,14 @@
   ];
 
   var state = {
-    theme: "hyundai",
+    theme: "day",
+    brand: "hyundai",
     activeScreen: "wireless",
     selectedCar: CARS[0],
     selectedPkg: PACKAGES[0],
     channel: "stable",
     intakeKind: "bug",
+    symptom: "wireless",
     ticketFilter: "all",
     allTickets: [],
     apiBase: "https://localpaperai-intake.localpaper.workers.dev",
@@ -245,11 +295,6 @@
     return days + "d ago";
   }
 
-  function resolveScreenSrc(key) {
-    var spec = SCREENS[key] || SCREENS.wireless;
-    return state.theme === "day" ? (spec.daySrc || spec.nightSrc) : spec.nightSrc;
-  }
-
   function showScreen(key) {
     var spec = SCREENS[key];
     if (!spec) return;
@@ -262,7 +307,7 @@
     }
 
     var img = document.getElementById("hu-preview-img");
-    var nextSrc = resolveScreenSrc(key);
+    var nextSrc = spec.src;
     if (img.getAttribute("data-cur-src") !== nextSrc) {
       img.classList.add("fading");
       img.onerror = function () {
@@ -284,22 +329,65 @@
   }
 
   function setTheme(theme) {
-    state.theme = theme;
-    document.documentElement.setAttribute("data-theme", theme);
+    state.theme = theme === "dark" ? "dark" : "day";
+    document.documentElement.setAttribute("data-theme", state.theme);
     var btns = document.querySelectorAll("[data-set-theme]");
     for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.toggle("active", btns[i].getAttribute("data-set-theme") === theme);
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-set-theme") === state.theme);
     }
-    showScreen(state.activeScreen);
-    try { localStorage.setItem("lp_monograph_theme", theme); } catch (e) {}
+    try { localStorage.setItem("lp_site_mode_v2", state.theme); } catch (e) {}
   }
 
-  try {
-    var saved = localStorage.getItem("lp_monograph_theme");
-    if (saved && /^(hyundai|kia|genesis|day)$/.test(saved)) {
-      setTheme(saved);
+  function setBrand(brand) {
+    state.brand = /^(hyundai|kia|genesis)$/.test(brand) ? brand : "hyundai";
+    document.documentElement.setAttribute("data-brand", state.brand);
+    var btns = document.querySelectorAll("[data-set-brand]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-set-brand") === state.brand);
     }
-  } catch (e) {}
+    try { localStorage.setItem("lp_site_brand_v2", state.brand); } catch (e) {}
+  }
+
+  // Default to "day" theme unless user explicitly chose "dark" under the new v2 key
+  try {
+    var savedMode = localStorage.getItem("lp_site_mode_v2");
+    setTheme(savedMode === "dark" ? "dark" : "day");
+    var savedBrand = localStorage.getItem("lp_site_brand_v2");
+    if (savedBrand) setBrand(savedBrand);
+  } catch (e) {
+    setTheme("day");
+  }
+
+  function applySymptomGuide(key, syncRepo) {
+    var g = SYMPTOM_GUIDES[key] || SYMPTOM_GUIDES.wireless;
+    state.symptom = key;
+    var badge = document.getElementById("advice-badge");
+    var fileEl = document.getElementById("advice-file");
+    var textEl = document.getElementById("advice-text");
+    if (badge) {
+      badge.className = "advice-badge mono " + g.badgeCls;
+      badge.textContent = g.badge;
+    }
+    if (fileEl) fileEl.textContent = g.file;
+    if (textEl) textEl.textContent = g.text;
+
+    if (syncRepo && g.repo && !state.attachedLogName) {
+      var proj = document.getElementById("f-project");
+      if (proj) proj.value = g.repo;
+    }
+    if (state.intakeKind === "bug") {
+      var det = document.getElementById("f-details");
+      if (det && g.placeholder) det.placeholder = g.placeholder;
+    }
+  }
+
+  var symEl = document.getElementById("f-symptom");
+  if (symEl) {
+    symEl.addEventListener("change", function () {
+      applySymptomGuide(symEl.value, true);
+    });
+  }
+  applySymptomGuide("wireless", false);
 
   function setIntakeKind(kind, focusTitle) {
     state.intakeKind = kind;
@@ -308,10 +396,24 @@
       mTabs[j].classList.toggle("active", mTabs[j].getAttribute("data-kind") === kind);
     }
     var feat = kind === "feature";
-    document.getElementById("log-drop-section").style.display = feat ? "none" : "block";
+    document.getElementById("bug-guide-box").hidden = feat;
+    document.getElementById("feature-guide-box").hidden = !feat;
     document.getElementById("lbl-title").textContent = feat ? "Feature summary" : "One-line Summary";
     document.getElementById("lbl-details").textContent = feat ? "Proposed behavior & use case" : "What happened & steps to reproduce";
     document.getElementById("btn-submit-label").textContent = feat ? "Submit Feature Request" : "Submit Report Directly";
+    if (!state.attachedLogName) {
+      document.getElementById("dropzone-title").textContent = feat
+        ? "Attach sample CAN / diagnostic log (optional)"
+        : "Attach bugreport.txt or INSTALL.log (optional)";
+    }
+    var det = document.getElementById("f-details");
+    if (det) {
+      if (feat) {
+        det.placeholder = "Describe how the feature should work, which screen or button should trigger it, and which vehicle you drive...";
+      } else {
+        applySymptomGuide(state.symptom, false);
+      }
+    }
     if (focusTitle) {
       var box = document.getElementById("intake-box");
       if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -324,6 +426,11 @@
     var tb = ev.target.closest("[data-set-theme]");
     if (tb) {
       setTheme(tb.getAttribute("data-set-theme"));
+      return;
+    }
+    var bb = ev.target.closest("[data-set-brand]");
+    if (bb) {
+      setBrand(bb.getAttribute("data-set-brand"));
       return;
     }
     var sb = ev.target.closest("[data-screen]");
@@ -373,9 +480,7 @@
     if (car.id === "sportage" || car.id === "genesis") {
       state.channel = "beta";
     }
-    if (state.theme !== "day") {
-      setTheme(car.theme);
-    }
+    setBrand(car.brand);
     var ci = document.getElementById("f-car");
     if (ci && (!ci.value || ci.getAttribute("data-autofilled") === "1")) {
       ci.value = car.name;
@@ -620,7 +725,7 @@
     }
 
     feed.innerHTML = "";
-    filtered.slice(0, 14).forEach(function (it) {
+    filtered.slice(0, 15).forEach(function (it) {
       var a = document.createElement("a");
       a.className = "ticket-card";
       a.href = it.url;
@@ -750,7 +855,6 @@
       cardLink.textContent = "View latest commits ↗";
     }
 
-    // Build unified chronological stream (active runs + lab notes + recent commits)
     var streamItems = [];
     runs.forEach(function (r) {
       if (r.status === "in_progress" || r.status === "queued") {
@@ -929,6 +1033,10 @@
         macs++;
         var p = mac.split(":");
         return p[0] + ":" + p[1] + ":XX:XX:XX:" + p[5];
+      })
+      .replace(/\b(ffffff[0-9a-f]{2}:ffffff[0-9a-f]{2}:)ffffff[0-9a-f]{2}:ffffff[0-9a-f]{2}:ffffff[0-9a-f]{2}(:ffffff[0-9a-f]{2})\b/gi, function (_, a, b) {
+        macs++;
+        return a + "XX:XX:XX" + b;
       });
     return { text: text, psks: psks, vins: vins, macs: macs };
   }
@@ -989,23 +1097,41 @@
 
   function loadFile(f) {
     if (!f) return;
-    if (f.size > 450 * 1024) {
-      showNotice("err", "Select the plain-text bugreport.txt or INSTALL.log file (max 450 KB), not a zip archive.");
+    var lowerName = String(f.name || "").toLowerCase();
+    if (/\.(zip|tar|gz|tgz|7z|rar)$/.test(lowerName)) {
+      showNotice(
+        "err",
+        "That file is a compressed archive (<code>" + escapeHtml(f.name) + "</code>). On the same USB stick, pick the plain-text <strong>addioCable-bugreport.txt</strong>, <strong>ioniqApp-bugreport.txt</strong>, or <strong>INSTALL.log</strong> file sitting right next to it."
+      );
+      return;
+    }
+    if (f.size > 5 * 1024 * 1024) {
+      showNotice("err", "Log file is over 5 MB. Pick addioCable-bugreport.txt, ioniqApp-bugreport.txt, or INSTALL.log from your USB stick.");
       return;
     }
     var r = new FileReader();
     r.onload = function () {
       var res = scrubTextWithStats(String(r.result || ""));
-      state.attachedLogName = f.name;
-      state.attachedLogText = res.text;
       var det = detectFromLog(res.text, f.name);
+      var finalLog = res.text;
+      var trimmedNote = "";
+      if (finalLog.length > 245000) {
+        finalLog =
+          finalLog.slice(0, 100000) +
+          "\n\n... [middle section trimmed in browser to fit ticket size limit; header and latest tail preserved] ...\n\n" +
+          finalLog.slice(-140000);
+        trimmedNote = " (auto-trimmed to latest 240 KB)";
+      }
+      state.attachedLogName = f.name;
+      state.attachedLogText = finalLog;
       dz.classList.add("loaded");
       document.getElementById("dropzone-title").textContent =
-        f.name + " (" + Math.max(1, Math.round(res.text.length / 1024)) + " KB ready)";
+        f.name + " (" + Math.max(1, Math.round(finalLog.length / 1024)) + " KB ready)" + trimmedNote;
       var bits = [det.car, det.fw, det.ver].filter(Boolean);
       document.getElementById("dropzone-sub").textContent = bits.length
         ? "Auto-detected: " + bits.join(" / ")
         : "Log attached and verified.";
+      document.getElementById("dropzone-btn-lbl").textContent = "Replace file";
 
       var xray = document.getElementById("redaction-xray");
       var xsum = document.getElementById("redaction-summary");
@@ -1042,6 +1168,12 @@
   }
 
   function readPayload() {
+    var rawDetails = document.getElementById("f-details").value.trim();
+    var symInfo = SYMPTOM_GUIDES[state.symptom];
+    var enrichedDetails = rawDetails;
+    if (state.intakeKind === "bug" && symInfo && rawDetails) {
+      enrichedDetails = "Area: " + symInfo.label + "\n\n" + rawDetails;
+    }
     return {
       kind: state.intakeKind,
       repo: document.getElementById("f-project").value,
@@ -1049,7 +1181,7 @@
       firmware: document.getElementById("f-fw").value.trim(),
       phone: document.getElementById("f-phone").value.trim(),
       title: document.getElementById("f-title").value.trim(),
-      details: scrubText(document.getElementById("f-details").value.trim()),
+      details: scrubText(enrichedDetails),
       nickname: document.getElementById("f-name").value.trim(),
       website: document.getElementById("f-website").value.trim(),
       logName: state.attachedLogName,

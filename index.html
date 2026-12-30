@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="hyundai">
+<html lang="en" data-theme="day" data-brand="hyundai">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,19 +20,27 @@
         <span class="brand-sub mono">S5W_L</span>
       </a>
 
-      <div class="illumination-bar" role="group" aria-label="Cabin illumination">
-        <button type="button" class="illum-btn active" data-set-theme="hyundai">
-          <span class="illum-dot"></span>Hyundai<span class="illum-sub"> Ice</span>
-        </button>
-        <button type="button" class="illum-btn" data-set-theme="kia">
-          <span class="illum-dot"></span>Kia<span class="illum-sub"> Ultraviolet</span>
-        </button>
-        <button type="button" class="illum-btn" data-set-theme="genesis">
-          <span class="illum-dot"></span>Genesis<span class="illum-sub"> Bronze</span>
-        </button>
-        <button type="button" class="illum-btn" data-set-theme="day">
-          <span class="illum-dot"></span>Day
-        </button>
+      <div class="appearance-controls">
+        <div class="mode-switch" role="group" aria-label="Website theme">
+          <button type="button" class="mode-pill active" data-set-theme="day">
+            <span aria-hidden="true">☀</span> Day
+          </button>
+          <button type="button" class="mode-pill" data-set-theme="dark">
+            <span aria-hidden="true">☾</span> Dark
+          </button>
+        </div>
+
+        <div class="brand-dots" role="group" aria-label="Vehicle accent">
+          <button type="button" class="accent-btn active" data-set-brand="hyundai" title="Hyundai accent">
+            <span class="accent-swatch hyundai"></span><span class="accent-lbl">Hyundai</span>
+          </button>
+          <button type="button" class="accent-btn" data-set-brand="kia" title="Kia accent">
+            <span class="accent-swatch kia"></span><span class="accent-lbl">Kia</span>
+          </button>
+          <button type="button" class="accent-btn" data-set-brand="genesis" title="Genesis accent">
+            <span class="accent-swatch genesis"></span><span class="accent-lbl">Genesis</span>
+          </button>
+        </div>
       </div>
 
       <div class="topbar-right">
@@ -51,7 +59,7 @@
   </header>
 
   <main>
-    <!-- Fold 1: Night-Drive Editorial Monograph Hero -->
+    <!-- Fold 1: Editorial Monograph Hero -->
     <section class="hero" id="preview">
       <div class="wrap">
         <!-- Live Lab Ticker Bar right above the Hero Thesis -->
@@ -147,7 +155,7 @@
       </div>
     </section>
 
-    <!-- Section 01: Live Lab / Engineering Feed + Quick Project Hub -->
+    <!-- Section 01: Live Lab / Engineering Feed + Prominent Donate Spotlight -->
     <section class="section" id="lab">
       <div class="wrap">
         <div class="sec-intro">
@@ -162,7 +170,6 @@
         </div>
 
         <div class="lab-grid">
-          <!-- Active Bench Card + Donate Spotlight -->
           <div class="lab-left-col">
             <div class="lab-focus-card">
               <div class="lab-focus-top">
@@ -182,7 +189,6 @@
               </div>
             </div>
 
-            <!-- Visible, direct Ko-fi Support Card right inside the Live Hub -->
             <div class="donate-spotlight">
               <div class="donate-spot-top">
                 <div>
@@ -204,7 +210,6 @@
             </div>
           </div>
 
-          <!-- Chronological Live Engineering Stream (Lab notes + Active CI runs + Commits) -->
           <div class="lab-stream-pane">
             <div class="pane-hdr">
               <span>LIVE ENGINEERING STREAM</span>
@@ -218,16 +223,16 @@
       </div>
     </section>
 
-    <!-- Section 02: Public Bugs & Feature Requests Board + Zero-Account Submission Form -->
+    <!-- Section 02: Public Bugs & Feature Requests Board + Guided Zero-Account Submission Form -->
     <section class="section" id="support">
       <div class="wrap">
         <div class="sec-intro">
           <div class="sec-eyebrow mono">02 / BUGS &amp; FEATURE REQUESTS</div>
           <div class="sec-title-row">
-            <h2>Browse open requests or submit yours with <em>no account</em>.</h2>
+            <h2>Browse open requests or submit yours with <em>guided</em> diagnostics.</h2>
             <p>
-              Filter live bugs and feature requests across all modules on the left, or send a new report directly on the right.
-              Dropping <code>bugreport.txt</code> auto-detects your car and strips private IDs in your browser.
+              Filter live bugs and feature requests on the left, or send a new report on the right with no GitHub account.
+              The diagnostic assistant tells you when a car log is needed and how to export it in 15 seconds.
             </p>
           </div>
         </div>
@@ -263,7 +268,7 @@
             </div>
           </div>
 
-          <!-- Right: Zero-Account Bug & Feature Submission Form -->
+          <!-- Right: Guided Zero-Account Bug & Feature Submission Form -->
           <div class="desk-left" id="intake-box">
             <div class="mode-bar" role="tablist">
               <button type="button" class="mode-tab intake-tab active" data-kind="bug">Submit Bug Report</button>
@@ -271,14 +276,83 @@
             </div>
 
             <form id="intake-form" class="desk-form" novalidate>
+              <!-- Step 1 (Bug Mode): Interactive Symptom Selector + Dynamic Log Advice -->
+              <div id="bug-guide-box" class="log-assistant-box">
+                <div class="fld">
+                  <label for="f-symptom">1. What area does this bug affect? (tells you which log helps most)</label>
+                  <select id="f-symptom" name="symptom">
+                    <option value="wireless">Wireless CarPlay / Android Auto connection or Wi-Fi drop</option>
+                    <option value="audio">Audio skip, stutter, or echo during playback</option>
+                    <option value="hud">Cluster or AR-HUD directions / Now Playing metadata</option>
+                    <option value="ev">800V Preconditioning, Climate, Seats, or EV Split-Screen</option>
+                    <option value="install">USB stick refused to install or did not start</option>
+                    <option value="ui">Touchscreen layout, translation, or button behavior</option>
+                  </select>
+                </div>
+
+                <div class="symptom-advice" id="symptom-advice">
+                  <div class="advice-head">
+                    <span class="advice-badge needed mono" id="advice-badge">LOG RECOMMENDED</span>
+                    <strong id="advice-file">Attach addioCable-bugreport.txt</strong>
+                  </div>
+                  <p id="advice-text">
+                    Export logs right after the disconnect or failure happens (before rebooting the screen if possible) so the live Wi-Fi and Bluetooth handshake trace is preserved.
+                  </p>
+                </div>
+
+                <details class="howto-logs">
+                  <summary>
+                    <span>How do I get logs from my car? (3 easy ways, takes 15 seconds)</span>
+                    <span class="howto-toggle mono">Show steps</span>
+                  </summary>
+                  <div class="howto-grid">
+                    <div class="howto-step">
+                      <div class="howto-kicker mono">WAY A / FROM THE SCREEN (EASIEST)</div>
+                      <p>
+                        Plug any FAT32 or exFAT USB drive into the car's front data USB port, open
+                        <strong>IONIQ Control → Tools &amp; Logs → Export All to USB</strong> (~15s, no reboot), then attach
+                        <code>addioCable-bugreport.txt</code> or <code>ioniqApp-bugreport.txt</code> from the stick.
+                      </p>
+                    </div>
+                    <div class="howto-step">
+                      <div class="howto-kicker mono">WAY B / USING YOUR INSTALL USB STICK</div>
+                      <p>
+                        Plug your <strong>existing install USB stick</strong> back into the car after a drive: when the same
+                        version is already installed, it exports fresh logs automatically in ~20s without re-installing.
+                      </p>
+                    </div>
+                    <div class="howto-step">
+                      <div class="howto-kicker mono">WAY C / IF INSTALLATION WAS REFUSED</div>
+                      <p>
+                        Plug the install USB stick into your computer and attach <code>INSTALL.log</code> (or
+                        <code>CONTROL.log</code>) from the top folder of the USB drive.
+                      </p>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <!-- Feature Mode Guide Banner -->
+              <div id="feature-guide-box" class="feature-guide-box" hidden>
+                <div class="advice-head">
+                  <span class="advice-badge optional mono">NO LOG NEEDED</span>
+                  <strong>Describe the behavior you would like to see</strong>
+                </div>
+                <p>
+                  No log file is required for feature ideas. If you want us to add support for a vehicle signal or button on a new trim, you can optionally record 30 seconds in
+                  <strong>IONIQ Control → Tools &amp; Logs → CAN Logger</strong> while toggling that control once, then attach your exported <code>ioniqApp-bugreport.txt</code> below.
+                </p>
+              </div>
+
+              <!-- Log File Dropzone (Available on Bugs & Optional on Feature Requests) -->
               <div id="log-drop-section">
                 <input type="file" id="log-file-input" accept=".txt,.log" hidden>
                 <div class="file-attach-bar" id="log-dropzone" tabindex="0" role="button" aria-label="Attach diagnostic log">
                   <div>
-                    <div class="file-attach-title" id="dropzone-title">Drop bugreport.txt or INSTALL.log here (optional)</div>
-                    <div class="file-attach-sub" id="dropzone-sub">Browser privacy scrubber removes Wi-Fi keys, 17-char VINs, and MAC addresses before upload</div>
+                    <div class="file-attach-title" id="dropzone-title">Attach bugreport.txt or INSTALL.log (optional)</div>
+                    <div class="file-attach-sub" id="dropzone-sub">Drop plain-text .txt / .log file here, or click to browse. Wi-Fi keys, VINs, and MACs are scrubbed in your browser.</div>
                   </div>
-                  <span class="choose-pill mono">Attach log</span>
+                  <span class="choose-pill mono" id="dropzone-btn-lbl">Choose .txt / .log</span>
                 </div>
 
                 <!-- Visible Client-Side Privacy Redaction X-Ray Ledger -->
@@ -286,18 +360,14 @@
                   <span class="xray-badge">LOCAL PRIVACY X-RAY</span>
                   <span id="redaction-summary">0 VINs, 0 Wi-Fi keys, 0 MACs scrubbed locally</span>
                 </div>
-
-                <div class="log-hint">
-                  In the car: tap <strong>IONIQ Control → Tools &amp; Logs → Export All to USB</strong> (~15s), or re-insert your install USB stick after a drive.
-                </div>
               </div>
 
               <div class="row-2">
                 <div class="fld">
                   <label for="f-project">Module</label>
                   <select id="f-project" name="project">
-                    <option value="ioniqApp">IONIQ Tools (EV Telemetry, Climate, Precond, Buttons, UI)</option>
                     <option value="addioCable-HyundaiCarplay">addioCable (Wireless CarPlay, Android Auto, Audio, HUD, Wi-Fi)</option>
+                    <option value="ioniqApp">IONIQ Tools (EV Telemetry, Climate, Precond, Buttons, UI)</option>
                     <option value="luce">Luce (Interior RGB Ambient Lighting)</option>
                   </select>
                 </div>
@@ -310,7 +380,7 @@
               <div class="row-2">
                 <div class="fld">
                   <label for="f-fw">Infotainment Firmware</label>
-                  <input type="text" id="f-fw" name="firmware" placeholder="e.g. CE_E.EUR.S5W_L...260820" maxlength="100">
+                  <input type="text" id="f-fw" name="firmware" placeholder="Auto-filled if you attach a log (e.g. 260820)" maxlength="100">
                 </div>
                 <div class="fld">
                   <label for="f-phone">Phone &amp; Installed Version</label>
@@ -325,7 +395,7 @@
 
               <div class="fld">
                 <label for="f-details" id="lbl-details">What happened &amp; steps to reproduce</label>
-                <textarea id="f-details" name="details" placeholder="Describe what happened on screen, whether you were on wireless CarPlay or Android Auto, and how to reproduce it..." required maxlength="8000"></textarea>
+                <textarea id="f-details" name="details" placeholder="Describe what happened on screen, whether you were on wireless CarPlay or Android Auto, and roughly when during the drive it occurred..." required maxlength="8000"></textarea>
               </div>
 
               <div class="fld">
@@ -636,7 +706,7 @@
     </div>
   </footer>
 
-  <!-- Persistent Bottom USB Quick-Flash Dock (Option 4 signature) -->
+  <!-- Persistent Bottom USB Quick-Flash Dock -->
   <div class="quick-dock" role="region" aria-label="Quick USB download dock">
     <div class="dock-inner">
       <div class="dock-segment">
