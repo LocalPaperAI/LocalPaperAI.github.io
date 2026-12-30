@@ -177,12 +177,12 @@
     selectedPkg: PACKAGES[0],
     channel: "stable",
     intakeKind: "bug",
-    intakeEndpoint: "",
+    intakeEndpoint: "https://localpaperai-intake.localpaper.workers.dev/api/intake",
     attachedLogName: "",
     attachedLogText: "",
     releases: {
-      addio: { stableTag: "v1.2.103", betaTag: "v1.2.104-beta1", stableAssets: {}, betaAssets: {} },
-      tools: { stableTag: "v2.8.66", betaTag: "v2.9.0-beta1", stableAssets: {}, betaAssets: {} },
+      addio: { stableTag: "v1.2.104", betaTag: "v1.2.105-beta6", stableAssets: {}, betaAssets: {} },
+      tools: { stableTag: "v2.8.66", betaTag: "v2.9.0-beta6", stableAssets: {}, betaAssets: {} },
       luce: { stableTag: "v0.4.0", betaTag: "", stableAssets: {}, betaAssets: {} }
     }
   };
