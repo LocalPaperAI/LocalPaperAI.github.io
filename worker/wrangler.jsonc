@@ -1,6 +1,6 @@
 {
-  // Cloudflare Worker relay for zero-GitHub-account bug reports & feature requests
-  // Secret required: `npx wrangler secret put GITHUB_TOKEN` (fine-grained PAT with Issues: Read/Write on LocalPaperAI)
+  // Cloudflare Worker relay for zero-GitHub-account bug reports, feature requests, and Live Lab feed
+  // Secrets: `npx wrangler secret put GITHUB_TOKEN` and `npx wrangler secret put LAB_TOKEN`
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "localpaperai-intake",
   "main": "src/index.ts",
@@ -10,8 +10,14 @@
     "enabled": true,
     "head_sampling_rate": 1
   },
+  "kv_namespaces": [
+    {
+      "binding": "LP_LAB_KV",
+      "id": "7a775b31b3204b6380c6cace794cddcb"
+    }
+  ],
   "vars": {
-    "ALLOWED_ORIGINS": "https://localpaperai.github.io,http://localhost:8080,http://127.0.0.1:8080",
+    "ALLOWED_ORIGINS": "https://localpaperai.github.io,http://localhost:8080,http://127.0.0.1:8080,http://127.0.0.1:8124",
     "GITHUB_OWNER": "LocalPaperAI"
   }
 }

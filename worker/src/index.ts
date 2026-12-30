@@ -1,11 +1,12 @@
 /**
- * LocalPaperAI Zero-Account Issue & Feature Intake Relay (Cloudflare Worker)
+ * LocalPaperAI Zero-Account Issue Intake & Live Engineering Lab Feed (Cloudflare Worker)
  *
  * Follows Cloudflare Workers production best practices:
  * - Zero global mutable request state
  * - Bounded payload reading (<= 512 KB) to prevent memory exhaustion
- * - Secrets accessed exclusively via `env.GITHUB_TOKEN` (`wrangler secret put GITHUB_TOKEN`)
- * - Stateless Web-Crypto hashed IP rate limiting via Cloudflare Cache API (`caches.default`)
+ * - Secrets accessed exclusively via `env.GITHUB_TOKEN` and `env.LAB_TOKEN`
+ * - Timing-safe SHA-256 token verification via `crypto.subtle.timingSafeEqual`
+ * - Stateless Web-Crypto hashed IP rate limiting & 45s GitHub feed caching via `caches.default`
  * - Non-blocking chunked log comment attachments via `ctx.waitUntil(...)` (never destructuring `ctx`)
  */
 
@@ -18,6 +19,8 @@ const ALLOWED_REPOS = new Set([
 const MAX_BODY_BYTES = 512 * 1024;
 const CHUNK_CHARS = 58_000;
 const RATE_LIMIT_PER_HOUR = 6;
+const LAB_KV_KEY = "lab:state:v1";
+const LAB_ACTIVE_TTL_MS = 45 * 60 * 1000;
 
 interface IntakePayload {
   kind?: string;
@@ -38,6 +41,85 @@ interface GitHubIssueResponse {
   html_url: string;
 }
 
+interface LabNote {
+  id: string;
+  kind: string;
+  module: string;
+  text: string;
+  url: string;
+  at: string;
+}
+
+interface LabStateRecord {
+  state: "active" | "standby";
+  focus: string;
+  detail: string;
+  module: string;
+  ref: string;
+  url: string;
+  updatedAt: string;
+  notes: LabNote[];
+}
+
+interface LabUpdatePayload {
+  state?: string;
+  focus?: string;
+  detail?: string;
+  module?: string;
+  ref?: string;
+  url?: string;
+  note?: {
+    kind?: string;
+    module?: string;
+    text?: string;
+    url?: string;
+    at?: string;
+  };
+  replaceNotes?: Array<{
+    kind?: string;
+    module?: string;
+    text?: string;
+    url?: string;
+    at?: string;
+  }>;
+}
+
+interface GhLabel {
+  name?: string;
+}
+
+interface GhIssueItem {
+  number: number;
+  title: string;
+  state: string;
+  comments: number;
+  updated_at: string;
+  created_at: string;
+  html_url: string;
+  pull_request?: unknown;
+  labels?: GhLabel[];
+}
+
+interface GhCommitItem {
+  sha: string;
+  html_url: string;
+  commit?: {
+    message?: string;
+    author?: { date?: string };
+  };
+}
+
+interface GhWorkflowRun {
+  id: number;
+  name?: string;
+  display_title?: string;
+  status?: string;
+  conclusion?: string | null;
+  head_branch?: string;
+  updated_at?: string;
+  html_url?: string;
+}
+
 function corsHeaders(origin: string | null, allowedCsv: string): HeadersInit {
   const allowed = allowedCsv
     .split(",")
@@ -47,7 +129,7 @@ function corsHeaders(origin: string | null, allowedCsv: string): HeadersInit {
   return {
     "Access-Control-Allow-Origin": matched,
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin",
   };
@@ -72,9 +154,24 @@ function sanitizeSingleLine(input: string, maxLen: number): string {
     .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, "")
     .replace(/[\x00-\x1F\x7F]+/g, " ")
     .replace(/[<>`$]/g, "")
+    .replace(/\u00B7/g, "/")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, maxLen);
+}
+
+function sanitizeSafeUrl(input: string): string {
+  const trimmed = input.trim().slice(0, 260);
+  if (!trimmed) return "";
+  try {
+    const u = new URL(trimmed);
+    if (u.protocol === "https:" && (u.hostname === "github.com" || u.hostname === "localpaperai.github.io")) {
+      return u.toString();
+    }
+  } catch {
+    return "";
+  }
+  return "";
 }
 
 function neutralizeReservedTags(input: string): string {
@@ -119,12 +216,26 @@ function scrubLogText(input: string): string {
     });
 }
 
-async function sha256Hex(text: string): Promise<string> {
+async function sha256Bytes(text: string): Promise<ArrayBuffer> {
   const bytes = new TextEncoder().encode(text);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return crypto.subtle.digest("SHA-256", bytes);
+}
+
+async function sha256Hex(text: string): Promise<string> {
+  const digest = await sha256Bytes(text);
   return Array.from(new Uint8Array(digest))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
+}
+
+async function verifyBearerToken(authHeader: string | null, expectedSecret: string | undefined): Promise<boolean> {
+  if (!authHeader || !expectedSecret || !authHeader.startsWith("Bearer ")) {
+    return false;
+  }
+  const provided = authHeader.slice(7).trim();
+  if (!provided) return false;
+  const [a, b] = await Promise.all([sha256Bytes(provided), sha256Bytes(expectedSecret)]);
+  return crypto.subtle.timingSafeEqual(a, b);
 }
 
 async function checkAndIncrementRateLimit(ip: string): Promise<boolean> {
@@ -150,6 +261,261 @@ async function checkAndIncrementRateLimit(ip: string): Promise<boolean> {
   return true;
 }
 
+async function fetchGhJson<T>(path: string, token: string | undefined): Promise<T | null> {
+  const headers: Record<string, string> = {
+    "Accept": "application/vnd.github+json",
+    "User-Agent": "LocalPaperAI-Portal-Worker/1.1",
+    "X-GitHub-Api-Version": "2022-11-28",
+  };
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+  try {
+    const res = await fetch(`https://api.github.com${path}`, { headers });
+    if (!res.ok) {
+      await res.body?.cancel();
+      return null;
+    }
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
+async function getCachedGitHubSnapshot(owner: string, token: string | undefined): Promise<Record<string, unknown>> {
+  const cache = caches.default;
+  const cacheReq = new Request("https://cache.localpaperai.internal/github-lab-snapshot-v1");
+  const hit = await cache.match(cacheReq);
+  if (hit) {
+    try {
+      return (await hit.json()) as Record<string, unknown>;
+    } catch {
+      // Rebuild below
+    }
+  }
+
+  const [
+    ioniqIssues,
+    addioIssues,
+    luceIssues,
+    ioniqCommits,
+    addioCommits,
+    luceCommits,
+    ioniqRuns,
+    addioRuns,
+  ] = await Promise.all([
+    fetchGhJson<GhIssueItem[]>(`/repos/${owner}/ioniqApp/issues?state=all&per_page=14`, token),
+    fetchGhJson<GhIssueItem[]>(`/repos/${owner}/addioCable-HyundaiCarplay/issues?state=all&per_page=14`, token),
+    fetchGhJson<GhIssueItem[]>(`/repos/${owner}/luce/issues?state=all&per_page=6`, token),
+    fetchGhJson<GhCommitItem[]>(`/repos/${owner}/ioniqApp/commits?per_page=4`, token),
+    fetchGhJson<GhCommitItem[]>(`/repos/${owner}/addioCable-HyundaiCarplay/commits?per_page=4`, token),
+    fetchGhJson<GhCommitItem[]>(`/repos/${owner}/luce/commits?per_page=2`, token),
+    fetchGhJson<{ workflow_runs?: GhWorkflowRun[] }>(`/repos/${owner}/ioniqApp/actions/runs?per_page=3`, token),
+    fetchGhJson<{ workflow_runs?: GhWorkflowRun[] }>(`/repos/${owner}/addioCable-HyundaiCarplay/actions/runs?per_page=3`, token),
+  ]);
+
+  const mapIssues = (items: GhIssueItem[] | null, shortRepo: string, fullRepo: string) =>
+    (items ?? [])
+      .filter((x) => x && !x.pull_request && x.title)
+      .map((x) => {
+        const labelNames = (x.labels ?? []).map((l) => (l.name ?? "").toLowerCase());
+        const isFeat =
+          labelNames.includes("enhancement") ||
+          /^\[feature/i.test(x.title);
+        const isBug =
+          labelNames.includes("bug") ||
+          /^\[bug/i.test(x.title) ||
+          !isFeat;
+        return {
+          repo: shortRepo,
+          repoFull: fullRepo,
+          number: x.number,
+          title: x.title.replace(/^\[(Bug|Feature|Feature Request)\]:?\s*/i, ""),
+          kind: isFeat ? "feature" : isBug ? "bug" : "bug",
+          state: x.state === "closed" ? "closed" : "open",
+          comments: x.comments ?? 0,
+          updatedAt: x.updated_at,
+          url: x.html_url,
+        };
+      });
+
+  const tickets = [
+    ...mapIssues(ioniqIssues, "ioniqApp", "ioniqApp"),
+    ...mapIssues(addioIssues, "addioCable", "addioCable-HyundaiCarplay"),
+    ...mapIssues(luceIssues, "luce", "luce"),
+  ]
+    .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
+    .slice(0, 24);
+
+  const mapCommits = (items: GhCommitItem[] | null, shortRepo: string) =>
+    (items ?? []).map((c) => ({
+      repo: shortRepo,
+      sha: (c.sha ?? "").slice(0, 7),
+      message: ((c.commit?.message ?? "").split("\n")[0] ?? "").slice(0, 140),
+      at: c.commit?.author?.date ?? "",
+      url: c.html_url,
+    }));
+
+  const commits = [
+    ...mapCommits(ioniqCommits, "ioniqApp"),
+    ...mapCommits(addioCommits, "addioCable"),
+    ...mapCommits(luceCommits, "luce"),
+  ]
+    .filter((c) => c.message && c.at)
+    .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
+    .slice(0, 8);
+
+  const mapRuns = (wrap: { workflow_runs?: GhWorkflowRun[] } | null, shortRepo: string) =>
+    (wrap?.workflow_runs ?? []).map((r) => ({
+      repo: shortRepo,
+      name: r.name ?? "CI",
+      title: (r.display_title ?? "").slice(0, 110),
+      status: r.status ?? "completed",
+      conclusion: r.conclusion ?? "",
+      branch: r.head_branch ?? "",
+      at: r.updated_at ?? "",
+      url: r.html_url ?? "",
+    }));
+
+  const runs = [
+    ...mapRuns(ioniqRuns, "ioniqApp"),
+    ...mapRuns(addioRuns, "addioCable"),
+  ]
+    .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
+    .slice(0, 6);
+
+  const snapshot = {
+    fetchedAt: new Date().toISOString(),
+    tickets,
+    commits,
+    runs,
+  };
+
+  await cache.put(
+    cacheReq,
+    new Response(JSON.stringify(snapshot), {
+      headers: { "Cache-Control": "public, max-age=45" },
+    })
+  );
+  return snapshot;
+}
+
+async function readLabState(kv: KVNamespace): Promise<LabStateRecord> {
+  const raw = await kv.get(LAB_KV_KEY);
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw) as LabStateRecord;
+      const ageMs = Date.now() - Date.parse(parsed.updatedAt || "");
+      if (parsed.state === "active" && (!Number.isFinite(ageMs) || ageMs > LAB_ACTIVE_TTL_MS)) {
+        return {
+          ...parsed,
+          state: "standby",
+          focus: "Monitoring new bug reports, feature requests, and test logs",
+          detail: "Gen5W VM bench ready for firmware verification",
+        };
+      }
+      return parsed;
+    } catch {
+      // Fall through to default
+    }
+  }
+  return {
+    state: "standby",
+    focus: "Monitoring new bug reports, feature requests, and test logs",
+    detail: "Gen5W VM bench ready for firmware verification",
+    module: "Gen5W Lab",
+    ref: "",
+    url: "",
+    updatedAt: new Date().toISOString(),
+    notes: [],
+  };
+}
+
+async function handleGetLab(env: Env, cors: HeadersInit): Promise<Response> {
+  const [lab, gh] = await Promise.all([
+    readLabState(env.LP_LAB_KV),
+    getCachedGitHubSnapshot(env.GITHUB_OWNER, env.GITHUB_TOKEN),
+  ]);
+  return jsonResponse(
+    {
+      ok: true,
+      lab,
+      ...gh,
+    },
+    200,
+    cors
+  );
+}
+
+async function handlePostLab(request: Request, env: Env, cors: HeadersInit): Promise<Response> {
+  const authed = await verifyBearerToken(request.headers.get("Authorization"), env.LAB_TOKEN);
+  if (!authed) {
+    return jsonResponse({ ok: false, error: "Unauthorized" }, 401, cors);
+  }
+
+  let rawBuf: ArrayBuffer;
+  try {
+    rawBuf = await request.arrayBuffer();
+  } catch {
+    return jsonResponse({ ok: false, error: "Invalid body" }, 400, cors);
+  }
+  if (rawBuf.byteLength === 0 || rawBuf.byteLength > 32 * 1024) {
+    return jsonResponse({ ok: false, error: "Invalid payload size" }, 413, cors);
+  }
+
+  let body: LabUpdatePayload;
+  try {
+    body = JSON.parse(new TextDecoder().decode(rawBuf)) as LabUpdatePayload;
+  } catch {
+    return jsonResponse({ ok: false, error: "Malformed JSON" }, 400, cors);
+  }
+
+  const prev = await readLabState(env.LP_LAB_KV);
+  const nowIso = new Date().toISOString();
+  let notes = Array.isArray(prev.notes) ? [...prev.notes] : [];
+
+  if (Array.isArray(body.replaceNotes)) {
+    notes = body.replaceNotes
+      .map((n) => ({
+        id: crypto.randomUUID(),
+        kind: sanitizeSingleLine(n.kind ?? "lab", 24) || "lab",
+        module: sanitizeSingleLine(n.module ?? "Gen5W Lab", 32) || "Gen5W Lab",
+        text: sanitizeSingleLine(n.text ?? "", 180),
+        url: sanitizeSafeUrl(n.url ?? ""),
+        at: sanitizeSingleLine(n.at ?? nowIso, 40) || nowIso,
+      }))
+      .filter((n) => n.text.length > 0)
+      .slice(0, 12);
+  } else if (body.note && body.note.text) {
+    const cleanText = sanitizeSingleLine(body.note.text, 180);
+    if (cleanText) {
+      notes.unshift({
+        id: crypto.randomUUID(),
+        kind: sanitizeSingleLine(body.note.kind ?? "lab", 24) || "lab",
+        module: sanitizeSingleLine(body.note.module ?? body.module ?? "Gen5W Lab", 32) || "Gen5W Lab",
+        text: cleanText,
+        url: sanitizeSafeUrl(body.note.url ?? body.url ?? ""),
+        at: sanitizeSingleLine(body.note.at ?? nowIso, 40) || nowIso,
+      });
+      notes = notes.slice(0, 12);
+    }
+  }
+
+  const nextState: LabStateRecord = {
+    state: body.state === "active" ? "active" : body.state === "standby" ? "standby" : prev.state,
+    focus: body.focus !== undefined ? sanitizeSingleLine(body.focus, 150) : prev.focus,
+    detail: body.detail !== undefined ? sanitizeSingleLine(body.detail, 180) : prev.detail,
+    module: body.module !== undefined ? sanitizeSingleLine(body.module, 40) : prev.module,
+    ref: body.ref !== undefined ? sanitizeSingleLine(body.ref, 40) : prev.ref,
+    url: body.url !== undefined ? sanitizeSafeUrl(body.url) : prev.url,
+    updatedAt: nowIso,
+    notes,
+  };
+
+  await env.LP_LAB_KV.put(LAB_KV_KEY, JSON.stringify(nextState));
+  return jsonResponse({ ok: true, lab: nextState }, 200, cors);
+}
+
 async function postGitHubComment(
   owner: string,
   repo: string,
@@ -164,14 +530,13 @@ async function postGitHubComment(
       headers: {
         "Accept": "application/vnd.github+json",
         "Authorization": `Bearer ${token}`,
-        "User-Agent": "LocalPaperAI-Portal-Worker/1.0",
+        "User-Agent": "LocalPaperAI-Portal-Worker/1.1",
         "X-GitHub-Api-Version": "2022-11-28",
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ body }),
     }
   );
-  // Consume body cleanly so underlying connection can be reused
   await res.body?.cancel();
 }
 
@@ -191,6 +556,14 @@ export default {
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/api/health") {
       return jsonResponse({ ok: true, service: "localpaperai-intake" }, 200, cors);
+    }
+
+    if (request.method === "GET" && url.pathname === "/api/lab") {
+      return handleGetLab(env, cors);
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/lab") {
+      return handlePostLab(request, env, cors);
     }
 
     if (request.method !== "POST" || url.pathname !== "/api/intake") {
@@ -372,7 +745,7 @@ export default {
         headers: {
           "Accept": "application/vnd.github+json",
           "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
-          "User-Agent": "LocalPaperAI-Portal-Worker/1.0",
+          "User-Agent": "LocalPaperAI-Portal-Worker/1.1",
           "X-GitHub-Api-Version": "2022-11-28",
           "Content-Type": "application/json",
         },

@@ -1,7 +1,7 @@
 /*
- * LocalPaperAI — Option 4: Night-Drive Editorial Monograph
- * Interactive vehicle quick-picker, OEM night illumination, real 1920x720 screenshot switcher,
- * persistent bottom Quick-Flash Dock, live GitHub release resolver, and zero-account Concierge Desk.
+ * LocalPaperAI: Night-Drive Editorial Monograph
+ * Live Lab / Engineering feed, filterable Bugs & Feature Requests board,
+ * OEM night illumination, real 1920x720 screenshot switcher, and Quick-Flash Dock.
  */
 (function () {
   "use strict";
@@ -10,44 +10,44 @@
     wireless: {
       nightSrc: "assets/screens/tab-wireless.png",
       daySrc: "assets/screens/tab-wireless.png",
-      tag: "01 · CarPlay & SSH (v2.9.0)",
+      tag: "01 / CarPlay & SSH (v2.9.0)",
       text: "5 GHz wireless CarPlay & Android Auto, Apple/Google Maps EV battery routing (kWh & CCS2/NACS), and Cluster/HUD TBT filter."
     },
     split: {
       nightSrc: "assets/screens/split-ev-dark.jpg",
       daySrc: "assets/screens/split-ev.jpg",
-      tag: "02 · Split-Screen EV Telemetry",
+      tag: "02 / Split-Screen EV Telemetry",
       text: "Real-time traction kW, per-km consumption bar graph, HV & 12V battery state, and cell temperatures beside Maps or Media."
     },
     vehicle: {
       nightSrc: "assets/screens/tab-vehicle.png",
       daySrc: "assets/screens/tab-vehicle.png",
-      tag: "03 · 800V Preconditioning & Controls",
+      tag: "03 / 800V Preconditioning & Controls",
       text: "Manual 1-tap and Google/Apple Maps automatic DC fast-charger battery heating, ISLA chime mute, HUD brightness, and Star (★) remap."
     },
     climate: {
       nightSrc: "assets/screens/tab-climate.png",
       daySrc: "assets/screens/tab-climate.png",
-      tag: "04 · Cold-Start & Bluelink Climate",
+      tag: "04 / Cold-Start & Bluelink Climate",
       text: "Automatic heated or ventilated seats and steering wheel on cold ignition and during Bluelink remote climatization."
     },
     home: {
       nightSrc: "assets/screens/home-dark.png",
       fallbackSrc: "assets/screens/home-grid.jpg",
       daySrc: "assets/screens/home-grid.jpg",
-      tag: "05 · Native Factory Home Grid",
+      tag: "05 / Native Factory Home Grid",
       text: "IONIQ Control and on-screen Terminal tiles mounted cleanly into Hyundai eco3.0, Kia new2.0, and Genesis Home screens."
     },
     tools: {
       nightSrc: "assets/screens/tab-tools.png",
       daySrc: "assets/screens/terminal-day.jpg",
-      tag: "06 · Tools, CAN Logger & On-Screen Terminal",
+      tag: "06 / Tools, CAN Logger & On-Screen Terminal",
       text: "1-tap Export All to USB, live boot & service logs, CAN bus logger, custom boot logos, and full touch Terminal."
     },
     settings: {
       nightSrc: "assets/screens/tab-settings.png",
       daySrc: "assets/screens/tab-settings.png",
-      tag: "07 · Settings, Languages & OEM Themes",
+      tag: "07 / Settings, Languages & OEM Themes",
       text: "9 built-in languages (EN, IT, DE, FR, ES, SV, PL, SK, TR) and automatic Hyundai, Kia, and Genesis Day/Night palettes."
     }
   };
@@ -57,7 +57,7 @@
       id: "ioniq6",
       shortName: "IONIQ 6",
       name: "Hyundai IONIQ 6",
-      meta: "CE_E · 260128 / 260820",
+      meta: "CE_E / 260128, 260820",
       theme: "hyundai",
       warn: false,
       noteTitle: "Hyundai IONIQ 6 (Car-Verified)",
@@ -67,7 +67,7 @@
       id: "ioniq5",
       shortName: "IONIQ 5",
       name: "Hyundai IONIQ 5",
-      meta: "NE_E · 260128 / 260820",
+      meta: "NE_E / 260128, 260820",
       theme: "hyundai",
       warn: false,
       noteTitle: "Hyundai IONIQ 5 Gen5W_L (Car-Verified)",
@@ -77,10 +77,10 @@
       id: "ev6_wifi",
       shortName: "EV6",
       name: "Kia EV6 (built-in Wi-Fi)",
-      meta: "CV · 260128 / 260820",
+      meta: "CV / 260128, 260820",
       theme: "kia",
       warn: false,
-      noteTitle: "Kia EV6 — Wi-Fi Equipped (Car-Verified)",
+      noteTitle: "Kia EV6 Wi-Fi Equipped (Car-Verified)",
       note: "Road-verified on 260128 and 260820: Wireless CarPlay & Android Auto, cluster + AR-HUD turn-by-turn, Kia UI palette, 800V battery preconditioning, and split-screen EV telemetry."
     },
     {
@@ -97,7 +97,7 @@
       id: "inster",
       shortName: "Inster",
       name: "Hyundai Inster / Casper",
-      meta: "AX_E · 260128 / 260820",
+      meta: "AX_E / 260128, 260820",
       theme: "hyundai",
       warn: false,
       noteTitle: "Hyundai Inster / Casper Electric (Car-Verified)",
@@ -107,17 +107,17 @@
       id: "kona",
       shortName: "Kona EV",
       name: "Hyundai Kona Electric",
-      meta: "OS_E_PE · 260128 / 260820",
+      meta: "OS_E_PE / 260128, 260820",
       theme: "hyundai",
       warn: false,
-      noteTitle: "Hyundai Kona Electric MY21–23 (Car-Verified)",
+      noteTitle: "Hyundai Kona Electric MY21-23 (Car-Verified)",
       note: "Road-verified on 260128 and 260820: Wireless projection, cluster turn-by-turn, and full 2D M-CAN EV telemetry (HV SoC, range, traction/climate/battery-care kW, outside °C, and 12V SoC)."
     },
     {
       id: "tucson",
       shortName: "Tucson",
       name: "Hyundai Tucson (NX4)",
-      meta: "NX4 · 260128 / 260820",
+      meta: "NX4 / 260128, 260820",
       theme: "hyundai",
       warn: false,
       noteTitle: "Hyundai Tucson NX4 (Car-Verified)",
@@ -127,7 +127,7 @@
       id: "elantra",
       shortName: "Elantra / i30",
       name: "Hyundai Elantra / i30 Sedan",
-      meta: "CN7_PE · 260128 / 260820",
+      meta: "CN7_PE / 260128, 260820",
       theme: "hyundai",
       warn: false,
       noteTitle: "Hyundai Elantra / i30 Sedan CN7_PE (Car-Verified)",
@@ -137,7 +137,7 @@
       id: "sportage",
       shortName: "Sportage",
       name: "Kia Sportage (NQ5)",
-      meta: "260128 / 260820 / 260319 Beta",
+      meta: "260128, 260820, 260319 Beta",
       theme: "kia",
       warn: true,
       noteTitle: "Kia Sportage NQ5",
@@ -147,7 +147,7 @@
       id: "genesis",
       shortName: "Genesis",
       name: "Genesis GV60 / G80 (S5W_L)",
-      meta: "JW1 / RG3 · 260128 / 260820",
+      meta: "JW1, RG3 / 260128, 260820",
       theme: "genesis",
       warn: false,
       noteTitle: "Genesis GV60 / G80 & Other S5W_L Units",
@@ -215,31 +215,45 @@
   var state = {
     theme: "hyundai",
     activeScreen: "wireless",
-    manualScreenChosen: false,
     selectedCar: CARS[0],
     selectedPkg: PACKAGES[0],
     channel: "stable",
     intakeKind: "bug",
+    ticketFilter: "all",
+    allTickets: [],
+    apiBase: "https://localpaperai-intake.localpaper.workers.dev",
     intakeEndpoint: "https://localpaperai-intake.localpaper.workers.dev/api/intake",
     attachedLogName: "",
     attachedLogText: "",
     releases: {
-      addio: { stableTag: "v1.2.104", betaTag: "v1.2.105-beta6", stableAssets: {}, betaAssets: {} },
-      tools: { stableTag: "v2.8.66", betaTag: "v2.9.0-beta6", stableAssets: {}, betaAssets: {} },
+      addio: { stableTag: "v1.2.104", betaTag: "v1.2.105-beta7", stableAssets: {}, betaAssets: {} },
+      tools: { stableTag: "v2.8.66", betaTag: "v2.9.0-beta7", stableAssets: {}, betaAssets: {} },
       luce: { stableTag: "v0.4.0", betaTag: "", stableAssets: {}, betaAssets: {} }
     }
   };
+
+  function timeAgo(iso) {
+    if (!iso) return "";
+    var ms = Date.now() - Date.parse(iso);
+    if (!isFinite(ms) || ms < 0) return "just now";
+    var mins = Math.floor(ms / 60000);
+    if (mins < 1) return "just now";
+    if (mins < 60) return mins + "m ago";
+    var hrs = Math.floor(mins / 60);
+    if (hrs < 24) return hrs + "h ago";
+    var days = Math.floor(hrs / 24);
+    return days + "d ago";
+  }
 
   function resolveScreenSrc(key) {
     var spec = SCREENS[key] || SCREENS.wireless;
     return state.theme === "day" ? (spec.daySrc || spec.nightSrc) : spec.nightSrc;
   }
 
-  function showScreen(key, markManual) {
+  function showScreen(key) {
     var spec = SCREENS[key];
     if (!spec) return;
     state.activeScreen = key;
-    if (markManual) state.manualScreenChosen = true;
 
     var tabs = document.querySelectorAll(".hu-tab");
     for (var i = 0; i < tabs.length; i++) {
@@ -276,7 +290,7 @@
     for (var i = 0; i < btns.length; i++) {
       btns[i].classList.toggle("active", btns[i].getAttribute("data-set-theme") === theme);
     }
-    showScreen(state.activeScreen, false);
+    showScreen(state.activeScreen);
     try { localStorage.setItem("lp_monograph_theme", theme); } catch (e) {}
   }
 
@@ -287,6 +301,25 @@
     }
   } catch (e) {}
 
+  function setIntakeKind(kind, focusTitle) {
+    state.intakeKind = kind;
+    var mTabs = document.querySelectorAll(".intake-tab");
+    for (var j = 0; j < mTabs.length; j++) {
+      mTabs[j].classList.toggle("active", mTabs[j].getAttribute("data-kind") === kind);
+    }
+    var feat = kind === "feature";
+    document.getElementById("log-drop-section").style.display = feat ? "none" : "block";
+    document.getElementById("lbl-title").textContent = feat ? "Feature summary" : "One-line Summary";
+    document.getElementById("lbl-details").textContent = feat ? "Proposed behavior & use case" : "What happened & steps to reproduce";
+    document.getElementById("btn-submit-label").textContent = feat ? "Submit Feature Request" : "Submit Report Directly";
+    if (focusTitle) {
+      var box = document.getElementById("intake-box");
+      if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      var ti = document.getElementById("f-title");
+      if (ti) ti.focus();
+    }
+  }
+
   document.addEventListener("click", function (ev) {
     var tb = ev.target.closest("[data-set-theme]");
     if (tb) {
@@ -295,7 +328,20 @@
     }
     var sb = ev.target.closest("[data-screen]");
     if (sb) {
-      showScreen(sb.getAttribute("data-screen"), true);
+      showScreen(sb.getAttribute("data-screen"));
+      return;
+    }
+    var fb = ev.target.closest("[data-ticket-filter]");
+    if (fb) {
+      state.ticketFilter = fb.getAttribute("data-ticket-filter");
+      var fts = document.querySelectorAll("[data-ticket-filter]");
+      for (var i = 0; i < fts.length; i++) fts[i].classList.toggle("active", fts[i] === fb);
+      renderTicketsBoard();
+      return;
+    }
+    var jb = ev.target.closest("[data-jump-intake]");
+    if (jb) {
+      setIntakeKind(jb.getAttribute("data-jump-intake"), true);
     }
   });
 
@@ -407,7 +453,7 @@
       if (pkg.tag) {
         var tg = document.createElement("span");
         tg.className = "pkg-note-tag mono";
-        tg.textContent = "· " + pkg.tag;
+        tg.textContent = "/ " + pkg.tag;
         title.appendChild(tg);
       }
       var sub = document.createElement("div");
@@ -447,7 +493,7 @@
     document.getElementById("dl-version-badge").textContent = dl.tag;
     document.getElementById("dl-filename").textContent = state.selectedPkg.asset;
     document.getElementById("dl-filemeta").textContent =
-      state.selectedCar.name + " · " + dl.tag + (dl.isBeta ? " (pre-release)" : " (stable)");
+      state.selectedCar.name + " / " + dl.tag + (dl.isBeta ? " (pre-release)" : " (stable)");
     document.getElementById("dl-primary-btn").href = dl.url;
     document.getElementById("dl-btn-label").textContent = "Download " + state.selectedPkg.asset;
 
@@ -471,7 +517,7 @@
     if (liveVer) {
       liveVer.textContent =
         "IONIQ CONTROL " + (state.releases.tools.betaTag || state.releases.tools.stableTag) +
-        " · ADDIOCABLE " + state.releases.addio.stableTag;
+        " / ADDIOCABLE " + state.releases.addio.stableTag;
     }
   }
 
@@ -483,7 +529,7 @@
     });
   }
 
-  showScreen("wireless", false);
+  showScreen("wireless");
   renderWizard();
 
   function mapAssets(rel) {
@@ -544,55 +590,325 @@
     .then(function (cfg) {
       if (cfg && typeof cfg.intakeEndpoint === "string" && cfg.intakeEndpoint.trim()) {
         state.intakeEndpoint = cfg.intakeEndpoint.trim();
+        state.apiBase = state.intakeEndpoint.replace(/\/api\/intake\/?$/, "");
       }
     })
     .catch(function () {});
 
-  function loadTickets() {
+  function renderTicketsBoard() {
     var feed = document.getElementById("live-issues-feed");
-    Promise.all([
-      fetch("https://api.github.com/repos/LocalPaperAI/ioniqApp/issues?state=all&per_page=5").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
-      fetch("https://api.github.com/repos/LocalPaperAI/addioCable-HyundaiCarplay/issues?state=all&per_page=5").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
-    ]).then(function (res) {
-      var list = []
-        .concat(Array.isArray(res[0]) ? res[0].map(function (x) { x._p = "ioniqApp"; return x; }) : [])
-        .concat(Array.isArray(res[1]) ? res[1].map(function (x) { x._p = "addioCable"; return x; }) : [])
-        .filter(function (x) { return x && !x.pull_request && x.title; });
-      list.sort(function (a, b) { return new Date(b.updated_at) - new Date(a.updated_at); });
-      list = list.slice(0, 8);
-      if (!list.length) {
-        feed.innerHTML = '<div class="tracker-empty">No recent tickets loaded.</div>';
-        return;
+    if (!feed) return;
+
+    var all = state.allTickets;
+    var openBugs = all.filter(function (t) { return t.state === "open" && t.kind === "bug"; });
+    var openFeats = all.filter(function (t) { return t.state === "open" && t.kind === "feature"; });
+    var closedList = all.filter(function (t) { return t.state === "closed"; });
+
+    document.getElementById("cnt-all").textContent = String(all.length);
+    document.getElementById("cnt-bug").textContent = String(openBugs.length);
+    document.getElementById("cnt-feature").textContent = String(openFeats.length);
+    document.getElementById("cnt-closed").textContent = String(closedList.length);
+
+    var filtered = all;
+    if (state.ticketFilter === "bug") filtered = openBugs;
+    else if (state.ticketFilter === "feature") filtered = openFeats;
+    else if (state.ticketFilter === "closed") filtered = closedList;
+
+    if (!filtered.length) {
+      feed.innerHTML = '<div class="tracker-empty">No matching tickets in this view.</div>';
+      return;
+    }
+
+    feed.innerHTML = "";
+    filtered.slice(0, 14).forEach(function (it) {
+      var a = document.createElement("a");
+      a.className = "ticket-card";
+      a.href = it.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+
+      var left = document.createElement("div");
+      var top = document.createElement("div");
+      top.className = "ticket-top mono";
+
+      var kp = document.createElement("span");
+      kp.className = "kind-pill " + (it.kind === "feature" ? "feature" : "bug");
+      kp.textContent = it.kind === "feature" ? "FEATURE" : "BUG";
+
+      var rp = document.createElement("span");
+      rp.className = "ticket-repo";
+      rp.textContent = it.repo + " #" + it.number + (it.comments ? " (" + it.comments + " replies)" : "");
+
+      top.appendChild(kp);
+      top.appendChild(rp);
+
+      var tt = document.createElement("div");
+      tt.className = "ticket-title";
+      tt.textContent = it.title;
+
+      left.appendChild(top);
+      left.appendChild(tt);
+
+      var right = document.createElement("div");
+      right.className = "ticket-right mono";
+
+      var st = document.createElement("span");
+      st.className = "ticket-state" + (it.state === "closed" ? " closed" : "");
+      st.textContent = it.state === "closed" ? "shipped" : "open";
+
+      var age = document.createElement("span");
+      age.className = "ticket-age";
+      age.textContent = timeAgo(it.updatedAt);
+
+      right.appendChild(st);
+      right.appendChild(age);
+
+      a.appendChild(left);
+      a.appendChild(right);
+      feed.appendChild(a);
+    });
+  }
+
+  function renderLabFeed(data) {
+    var lab = (data && data.lab) || {};
+    var runs = Array.isArray(data && data.runs) ? data.runs : [];
+    var commits = Array.isArray(data && data.commits) ? data.commits : [];
+    var notes = Array.isArray(lab.notes) ? lab.notes : [];
+
+    var runningRun = null;
+    for (var i = 0; i < runs.length; i++) {
+      if (runs[i].status === "in_progress" || runs[i].status === "queued") {
+        runningRun = runs[i];
+        break;
       }
-      feed.innerHTML = "";
-      list.forEach(function (it) {
-        var a = document.createElement("a");
-        a.className = "tracker-row";
-        a.href = it.html_url;
-        a.target = "_blank";
-        a.rel = "noopener";
+    }
 
-        var left = document.createElement("div");
-        var tt = document.createElement("div");
-        tt.className = "tracker-title";
-        tt.textContent = it.title;
-        var mm = document.createElement("div");
-        mm.className = "tracker-meta mono";
-        mm.textContent = it._p + " #" + it.number + " · " + (it.comments || 0) + " comments";
-        left.appendChild(tt);
-        left.appendChild(mm);
+    var heroDot = document.getElementById("hero-lab-dot");
+    var heroBadge = document.getElementById("hero-lab-badge");
+    var heroText = document.getElementById("hero-lab-text");
 
-        var st = document.createElement("span");
-        st.className = "tracker-state mono" + (it.state === "closed" ? " closed" : "");
-        st.textContent = it.state === "closed" ? "closed" : "open";
+    var cardDot = document.getElementById("lab-card-dot");
+    var cardState = document.getElementById("lab-card-state");
+    var cardPill = cardState ? cardState.parentElement : null;
+    var cardMod = document.getElementById("lab-card-module");
+    var cardFocus = document.getElementById("lab-card-focus");
+    var cardDetail = document.getElementById("lab-card-detail");
+    var cardUpdated = document.getElementById("lab-card-updated");
+    var cardLink = document.getElementById("lab-card-link");
 
-        a.appendChild(left);
-        a.appendChild(st);
-        feed.appendChild(a);
+    if (runningRun) {
+      var buildHeadline = "Building " + runningRun.repo + ": " + (runningRun.title || runningRun.name);
+      heroDot.className = "live-dot building";
+      heroBadge.className = "live-tag building mono";
+      heroBadge.textContent = "BUILDING NOW";
+      heroText.textContent = buildHeadline;
+
+      cardDot.className = "live-dot building";
+      if (cardPill) cardPill.className = "lab-status-pill building";
+      cardState.textContent = "CI BUILD IN PROGRESS";
+      cardMod.textContent = runningRun.repo;
+      cardFocus.textContent = buildHeadline;
+      cardDetail.textContent = (lab.focus ? "Bench focus: " + lab.focus : "Compiling and running automated vehicle matrix checks on GitHub Actions.");
+      cardUpdated.textContent = "Started " + timeAgo(runningRun.at);
+      cardLink.href = runningRun.url || "https://github.com/LocalPaperAI";
+      cardLink.textContent = "Inspect live build ↗";
+    } else if (lab.state === "active" && lab.focus) {
+      heroDot.className = "live-dot active";
+      heroBadge.className = "live-tag mono";
+      heroBadge.textContent = "LIVE LAB";
+      heroText.textContent = (lab.ref ? lab.ref + ": " : "") + lab.focus;
+
+      cardDot.className = "live-dot active";
+      if (cardPill) cardPill.className = "lab-status-pill";
+      cardState.textContent = "ACTIVE IN LAB";
+      cardMod.textContent = lab.ref || lab.module || "Gen5W Lab";
+      cardFocus.textContent = lab.focus;
+      cardDetail.textContent = lab.detail || "Verifying behavior against real Gen5W_L firmware and vehicle logs.";
+      cardUpdated.textContent = "Updated " + timeAgo(lab.updatedAt);
+      cardLink.href = lab.url || "https://github.com/LocalPaperAI";
+      cardLink.textContent = lab.url ? "Open active ticket ↗" : "View repositories ↗";
+    } else {
+      var latestCommit = commits[0];
+      var standbyLine = latestCommit
+        ? ("Latest landed in " + latestCommit.repo + ": " + latestCommit.message)
+        : "Monitoring new bug reports, feature requests, and test logs";
+      heroDot.className = "live-dot";
+      heroBadge.className = "live-tag standby mono";
+      heroBadge.textContent = "LAB READY";
+      heroText.textContent = standbyLine;
+
+      cardDot.className = "live-dot";
+      if (cardPill) cardPill.className = "lab-status-pill standby";
+      cardState.textContent = "BENCH ON STANDBY";
+      cardMod.textContent = "Gen5W VM Bench";
+      cardFocus.textContent = lab.focus || "Monitoring incoming bug reports, feature requests, and pre-release road tests.";
+      cardDetail.textContent = latestCommit
+        ? ("Most recent commit (" + timeAgo(latestCommit.at) + "): " + latestCommit.repo + " " + latestCommit.sha + " / " + latestCommit.message)
+        : "Submit a bug report or feature request below to trigger triage.";
+      cardUpdated.textContent = latestCommit ? ("Last commit " + timeAgo(latestCommit.at)) : "Watching live";
+      cardLink.href = (latestCommit && latestCommit.url) || "https://github.com/LocalPaperAI";
+      cardLink.textContent = "View latest commits ↗";
+    }
+
+    // Build unified chronological stream (active runs + lab notes + recent commits)
+    var streamItems = [];
+    runs.forEach(function (r) {
+      if (r.status === "in_progress" || r.status === "queued") {
+        streamItems.push({
+          badge: "BUILDING",
+          cls: "running",
+          text: r.name + ": " + (r.title || r.branch),
+          sub: r.repo + " (" + r.status.replace("_", " ") + ")",
+          at: r.at,
+          url: r.url
+        });
+      }
+    });
+
+    notes.forEach(function (n) {
+      var k = String(n.kind || "LAB").toUpperCase();
+      streamItems.push({
+        badge: k,
+        cls: k === "RELEASE" ? "release" : "firmware",
+        text: n.text,
+        sub: n.module || "Gen5W Lab",
+        at: n.at,
+        url: n.url
+      });
+    });
+
+    commits.forEach(function (c) {
+      streamItems.push({
+        badge: "COMMIT",
+        cls: "commit",
+        text: c.message,
+        sub: c.repo + " @ " + c.sha,
+        at: c.at,
+        url: c.url
+      });
+    });
+
+    streamItems.sort(function (a, b) {
+      if (a.cls === "running" && b.cls !== "running") return -1;
+      if (b.cls === "running" && a.cls !== "running") return 1;
+      return (Date.parse(b.at || "") || 0) - (Date.parse(a.at || "") || 0);
+    });
+
+    var listEl = document.getElementById("lab-stream-list");
+    if (!listEl) return;
+    if (!streamItems.length) {
+      listEl.innerHTML = '<div class="tracker-empty">No recent lab events available.</div>';
+      return;
+    }
+
+    listEl.innerHTML = "";
+    streamItems.slice(0, 10).forEach(function (ev) {
+      var row = document.createElement(ev.url ? "a" : "div");
+      row.className = "stream-row";
+      if (ev.url) {
+        row.href = ev.url;
+        row.target = "_blank";
+        row.rel = "noopener";
+      }
+
+      var b = document.createElement("span");
+      b.className = "stream-badge mono " + ev.cls;
+      b.textContent = ev.badge;
+
+      var m = document.createElement("div");
+      m.className = "stream-main";
+      var tx = document.createElement("div");
+      tx.className = "stream-text";
+      tx.textContent = ev.text;
+      var sb = document.createElement("div");
+      sb.className = "stream-sub mono";
+      sb.textContent = ev.sub;
+      m.appendChild(tx);
+      m.appendChild(sb);
+
+      var ag = document.createElement("span");
+      ag.className = "stream-age mono";
+      ag.textContent = timeAgo(ev.at);
+
+      row.appendChild(b);
+      row.appendChild(m);
+      row.appendChild(ag);
+      listEl.appendChild(row);
+    });
+  }
+
+  function loadFallbackGitHubDirect() {
+    Promise.all([
+      fetch("https://api.github.com/repos/LocalPaperAI/ioniqApp/issues?state=all&per_page=12").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
+      fetch("https://api.github.com/repos/LocalPaperAI/addioCable-HyundaiCarplay/issues?state=all&per_page=12").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
+      fetch("https://api.github.com/repos/LocalPaperAI/ioniqApp/commits?per_page=3").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
+      fetch("https://api.github.com/repos/LocalPaperAI/addioCable-HyundaiCarplay/commits?per_page=3").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+    ]).then(function (res) {
+      function mapRawIssues(arr, shortName) {
+        return (Array.isArray(arr) ? arr : [])
+          .filter(function (x) { return x && !x.pull_request && x.title; })
+          .map(function (x) {
+            var lbs = (x.labels || []).map(function (l) { return String(l.name || "").toLowerCase(); });
+            var isFeat = lbs.indexOf("enhancement") !== -1 || /^\[feature/i.test(x.title);
+            return {
+              repo: shortName,
+              number: x.number,
+              title: x.title.replace(/^\[(Bug|Feature|Feature Request)\]:?\s*/i, ""),
+              kind: isFeat ? "feature" : "bug",
+              state: x.state === "closed" ? "closed" : "open",
+              comments: x.comments || 0,
+              updatedAt: x.updated_at,
+              url: x.html_url
+            };
+          });
+      }
+      state.allTickets = mapRawIssues(res[0], "ioniqApp")
+        .concat(mapRawIssues(res[1], "addioCable"))
+        .sort(function (a, b) { return Date.parse(b.updatedAt) - Date.parse(a.updatedAt); });
+      renderTicketsBoard();
+
+      function mapRawCommits(arr, shortName) {
+        return (Array.isArray(arr) ? arr : []).map(function (c) {
+          return {
+            repo: shortName,
+            sha: String(c.sha || "").slice(0, 7),
+            message: String((c.commit && c.commit.message) || "").split("\n")[0],
+            at: (c.commit && c.commit.author && c.commit.author.date) || "",
+            url: c.html_url
+          };
+        });
+      }
+      renderLabFeed({
+        lab: { state: "standby", focus: "Monitoring incoming bug reports, feature requests, and road tests" },
+        commits: mapRawCommits(res[2], "ioniqApp").concat(mapRawCommits(res[3], "addioCable")),
+        runs: []
       });
     });
   }
-  loadTickets();
+
+  function refreshLabAndTickets() {
+    fetch(state.apiBase + "/api/lab")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.ok) {
+          loadFallbackGitHubDirect();
+          return;
+        }
+        if (Array.isArray(data.tickets) && data.tickets.length) {
+          state.allTickets = data.tickets;
+          renderTicketsBoard();
+        } else {
+          loadFallbackGitHubDirect();
+        }
+        renderLabFeed(data);
+      })
+      .catch(function () {
+        loadFallbackGitHubDirect();
+      });
+  }
+
+  refreshLabAndTickets();
+  setInterval(refreshLabAndTickets, 45000);
 
   function scrubTextWithStats(raw) {
     if (!raw) return { text: "", psks: 0, vins: 0, macs: 0 };
@@ -688,7 +1004,7 @@
         f.name + " (" + Math.max(1, Math.round(res.text.length / 1024)) + " KB ready)";
       var bits = [det.car, det.fw, det.ver].filter(Boolean);
       document.getElementById("dropzone-sub").textContent = bits.length
-        ? "Auto-detected: " + bits.join(" · ")
+        ? "Auto-detected: " + bits.join(" / ")
         : "Log attached and verified.";
 
       var xray = document.getElementById("redaction-xray");
@@ -696,9 +1012,9 @@
       if (xray && xsum) {
         xray.hidden = false;
         xsum.textContent =
-          "Scrubbed in browser before upload: " +
-          res.vins + " VIN" + (res.vins === 1 ? "" : "s") + " · " +
-          res.psks + " Wi-Fi key" + (res.psks === 1 ? "" : "s") + " · " +
+          "Scrubbed locally before upload: " +
+          res.vins + " VIN" + (res.vins === 1 ? "" : "s") + ", " +
+          res.psks + " Wi-Fi key" + (res.psks === 1 ? "" : "s") + ", " +
           res.macs + " MAC address" + (res.macs === 1 ? "" : "es") + " masked";
       }
     };
@@ -721,13 +1037,7 @@
   var mTabs = document.querySelectorAll(".intake-tab");
   for (var k = 0; k < mTabs.length; k++) {
     mTabs[k].addEventListener("click", function () {
-      state.intakeKind = this.getAttribute("data-kind");
-      for (var j = 0; j < mTabs.length; j++) mTabs[j].classList.toggle("active", mTabs[j] === this);
-      var feat = state.intakeKind === "feature";
-      document.getElementById("log-drop-section").style.display = feat ? "none" : "block";
-      document.getElementById("lbl-title").textContent = feat ? "Feature summary" : "One-line Summary";
-      document.getElementById("lbl-details").textContent = feat ? "Proposed behavior & use case" : "What happened & steps to reproduce";
-      document.getElementById("btn-submit-label").textContent = feat ? "Submit Feature Request" : "Submit Report Directly";
+      setIntakeKind(this.getAttribute("data-kind"), false);
     });
   }
 
@@ -813,7 +1123,7 @@
           showNotice("ok", "Submitted as ticket #" + escapeHtml(res.d.issueNumber) + ": <a href=\"" + escapeHtml(res.d.issueUrl) + "\" target=\"_blank\" rel=\"noopener\">" + escapeHtml(res.d.issueUrl) + "</a>");
           document.getElementById("f-title").value = "";
           document.getElementById("f-details").value = "";
-          loadTickets();
+          refreshLabAndTickets();
         } else {
           showNotice("err", escapeHtml((res.d && res.d.error) || "Relay error.") + ' <a href="' + escapeHtml(ghFallbackUrl(p)) + '" target="_blank" rel="noopener">Open pre-filled ticket on GitHub →</a>');
         }

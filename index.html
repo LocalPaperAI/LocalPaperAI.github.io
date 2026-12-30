@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LocalPaperAI — Night-Drive Monograph for Hyundai, Kia &amp; Genesis Gen5W_L</title>
+  <title>LocalPaperAI: Open-Source Cockpit Software for Hyundai, Kia &amp; Genesis Gen5W_L</title>
   <meta name="description" content="Open-source Wireless CarPlay, Wireless Android Auto, 800V battery preconditioning, split-screen EV telemetry, and ambient lighting for Hyundai, Kia, and Genesis Linux Gen5W_L head units.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,13 +35,18 @@
         </button>
       </div>
 
-      <nav class="topnav" aria-label="Primary">
-        <a href="#suite">Suite</a>
-        <a href="#download">USB Studio</a>
-        <a href="#atlas">Atlas &amp; VM</a>
-        <a href="#support">Concierge Desk</a>
-        <a href="#donate">Research Pledge</a>
-      </nav>
+      <div class="topbar-right">
+        <nav class="topnav" aria-label="Primary">
+          <a href="#lab">Live Lab</a>
+          <a href="#support">Bugs &amp; Requests</a>
+          <a href="#download">USB Studio</a>
+          <a href="#suite">Suite</a>
+        </nav>
+        <a href="https://ko-fi.com/iannedev" target="_blank" rel="noopener" class="donate-pill">
+          <span class="donate-heart" aria-hidden="true">♥</span>
+          <span>Donate</span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -49,15 +54,17 @@
     <!-- Fold 1: Night-Drive Editorial Monograph Hero -->
     <section class="hero" id="preview">
       <div class="wrap">
-        <div class="hero-header">
-          <div class="overline mono">
-            <span>OPEN-SOURCE COCKPIT SUITE</span>
-            <span class="sep">·</span>
-            <span>BUILDS 260128 · 260820 · 260319 BETA</span>
-            <span class="sep">·</span>
-            <span>GPL-3.0</span>
-          </div>
+        <!-- Live Lab Ticker Bar right above the Hero Thesis -->
+        <div class="live-ticker-wrap">
+          <a href="#lab" class="live-ticker" id="hero-lab-ticker">
+            <span class="live-dot active" id="hero-lab-dot"></span>
+            <span class="live-tag mono" id="hero-lab-badge">LIVE LAB</span>
+            <span class="live-focus" id="hero-lab-text">Loading current engineering activity...</span>
+            <span class="live-jump mono">Open feed ↓</span>
+          </a>
+        </div>
 
+        <div class="hero-header">
           <h1>The cockpit software your<br>Gen5W was <em>meant</em> to run.</h1>
 
           <p class="hero-lead">
@@ -87,8 +94,8 @@
               >
             </div>
             <div class="hu-chin">
-              <span class="hu-chin-mark mono">GEN5W_L · 1920×720 NATIVE CAPTURE</span>
-              <span class="hu-chin-luce mono" id="hu-live-ver">IONIQ CONTROL v2.9.0 · ADDIOCABLE v1.2.104</span>
+              <span class="hu-chin-mark mono">GEN5W_L / 1920×720 NATIVE CAPTURE</span>
+              <span class="hu-chin-luce mono" id="hu-live-ver">IONIQ CONTROL v2.9.0-beta7 / ADDIOCABLE v1.2.104</span>
             </div>
             <div class="luce-horizon" aria-hidden="true"></div>
           </div>
@@ -127,20 +134,332 @@
 
           <div class="screen-caption-bar">
             <div class="caption-copy">
-              <strong id="hu-caption-tag">CarPlay &amp; SSH</strong>
-              <span id="hu-caption-text">Live 5 GHz wireless projection toggle, Android Auto DPI scale, safety-disclaimer skip, and on-car SSH status.</span>
+              <strong id="hu-caption-tag">01 / CarPlay &amp; SSH</strong>
+              <span id="hu-caption-text">5 GHz wireless CarPlay &amp; Android Auto, Apple/Google Maps EV battery routing, and Cluster/HUD TBT filter.</span>
             </div>
-            <a href="#download" class="caption-cta mono">Configure USB package ↓</a>
+            <div class="caption-actions">
+              <a href="#download" class="caption-cta mono">USB Packages ↓</a>
+              <a href="#support" class="caption-cta mono">Report Bug / Feature ↓</a>
+              <a href="https://ko-fi.com/iannedev" target="_blank" rel="noopener" class="caption-cta donate-accent mono">Support on Ko-fi ↗</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4-Part Architectural Monograph: Suite & Open Hardware Tooling -->
+    <!-- Section 01: Live Lab / Engineering Feed + Quick Project Hub -->
+    <section class="section" id="lab">
+      <div class="wrap">
+        <div class="sec-intro">
+          <div class="sec-eyebrow mono">01 / LIVE LAB &amp; ENGINEERING</div>
+          <div class="sec-title-row">
+            <h2>What the lab is working on <em>right now</em>.</h2>
+            <p>
+              Real-time status from our Gen5W VM bench, firmware disassembly sessions, CI package builds, and merged fixes.
+              Refreshes automatically every 45 seconds.
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Active Bench Card + Donate Spotlight -->
+          <div class="lab-left-col">
+            <div class="lab-focus-card">
+              <div class="lab-focus-top">
+                <div class="lab-status-pill">
+                  <span class="live-dot active" id="lab-card-dot"></span>
+                  <span class="mono" id="lab-card-state">ACTIVE IN LAB</span>
+                </div>
+                <span class="lab-module-tag mono" id="lab-card-module">Gen5W Lab</span>
+              </div>
+
+              <h3 class="lab-focus-title" id="lab-card-focus">Loading current lab focus...</h3>
+              <p class="lab-focus-detail" id="lab-card-detail">Syncing live telemetry from the engineering relay and GitHub Actions.</p>
+
+              <div class="lab-focus-foot">
+                <span class="mono" id="lab-card-updated">Updated just now</span>
+                <a href="https://github.com/LocalPaperAI" target="_blank" rel="noopener" class="mono" id="lab-card-link">View on GitHub ↗</a>
+              </div>
+            </div>
+
+            <!-- Visible, direct Ko-fi Support Card right inside the Live Hub -->
+            <div class="donate-spotlight">
+              <div class="donate-spot-top">
+                <div>
+                  <div class="donate-spot-kicker mono">OPEN-SOURCE FUNDING &amp; RESEARCH PLEDGE</div>
+                  <div class="donate-spot-title">100% free GPL-3.0 software, backed by owners.</div>
+                </div>
+              </div>
+              <p>
+                Every feature is free with zero locked tiers. Voluntary Ko-fi donations cover test head units,
+                5 GHz USB Wi-Fi adapters, and CAN-FD hardware, and transition directly to an
+                <strong>Italian Diabetes Research Lab</strong> once vehicle coverage reaches steady state.
+              </p>
+              <div class="donate-spot-actions">
+                <a href="https://ko-fi.com/iannedev" target="_blank" rel="noopener" class="btn btn-donate">
+                  <span>♥ Donate on Ko-fi</span>
+                </a>
+                <span class="donate-spot-note mono">Card, Apple Pay, Google Pay (no account needed)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chronological Live Engineering Stream (Lab notes + Active CI runs + Commits) -->
+          <div class="lab-stream-pane">
+            <div class="pane-hdr">
+              <span>LIVE ENGINEERING STREAM</span>
+              <span class="mono" id="lab-stream-meta">AUTO-REFRESH 45S</span>
+            </div>
+            <div class="lab-stream-list" id="lab-stream-list">
+              <div class="tracker-empty">Loading live builds, commits, and bench activity...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Public Bugs & Feature Requests Board + Zero-Account Submission Form -->
+    <section class="section" id="support">
+      <div class="wrap">
+        <div class="sec-intro">
+          <div class="sec-eyebrow mono">02 / BUGS &amp; FEATURE REQUESTS</div>
+          <div class="sec-title-row">
+            <h2>Browse open requests or submit yours with <em>no account</em>.</h2>
+            <p>
+              Filter live bugs and feature requests across all modules on the left, or send a new report directly on the right.
+              Dropping <code>bugreport.txt</code> auto-detects your car and strips private IDs in your browser.
+            </p>
+          </div>
+        </div>
+
+        <div class="board-desk-grid">
+          <!-- Left: Filterable Bugs & Feature Requests Public Board -->
+          <div class="board-pane">
+            <div class="pane-hdr">
+              <span>PUBLIC TICKET BOARD</span>
+              <div class="board-quick-btns">
+                <button type="button" class="mini-action-btn mono" data-jump-intake="bug">+ New Bug</button>
+                <button type="button" class="mini-action-btn mono" data-jump-intake="feature">+ New Feature</button>
+              </div>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filter tickets">
+              <button type="button" class="filter-tab active" data-ticket-filter="all">
+                All <span class="f-count mono" id="cnt-all">0</span>
+              </button>
+              <button type="button" class="filter-tab" data-ticket-filter="bug">
+                Open Bugs <span class="f-count mono" id="cnt-bug">0</span>
+              </button>
+              <button type="button" class="filter-tab" data-ticket-filter="feature">
+                Feature Requests <span class="f-count mono" id="cnt-feature">0</span>
+              </button>
+              <button type="button" class="filter-tab" data-ticket-filter="closed">
+                Shipped / Closed <span class="f-count mono" id="cnt-closed">0</span>
+              </button>
+            </div>
+
+            <div class="board-list" id="live-issues-feed">
+              <div class="tracker-empty">Loading public bugs and feature requests...</div>
+            </div>
+          </div>
+
+          <!-- Right: Zero-Account Bug & Feature Submission Form -->
+          <div class="desk-left" id="intake-box">
+            <div class="mode-bar" role="tablist">
+              <button type="button" class="mode-tab intake-tab active" data-kind="bug">Submit Bug Report</button>
+              <button type="button" class="mode-tab intake-tab" data-kind="feature">Submit Feature Request</button>
+            </div>
+
+            <form id="intake-form" class="desk-form" novalidate>
+              <div id="log-drop-section">
+                <input type="file" id="log-file-input" accept=".txt,.log" hidden>
+                <div class="file-attach-bar" id="log-dropzone" tabindex="0" role="button" aria-label="Attach diagnostic log">
+                  <div>
+                    <div class="file-attach-title" id="dropzone-title">Drop bugreport.txt or INSTALL.log here (optional)</div>
+                    <div class="file-attach-sub" id="dropzone-sub">Browser privacy scrubber removes Wi-Fi keys, 17-char VINs, and MAC addresses before upload</div>
+                  </div>
+                  <span class="choose-pill mono">Attach log</span>
+                </div>
+
+                <!-- Visible Client-Side Privacy Redaction X-Ray Ledger -->
+                <div class="redaction-xray mono" id="redaction-xray" hidden>
+                  <span class="xray-badge">LOCAL PRIVACY X-RAY</span>
+                  <span id="redaction-summary">0 VINs, 0 Wi-Fi keys, 0 MACs scrubbed locally</span>
+                </div>
+
+                <div class="log-hint">
+                  In the car: tap <strong>IONIQ Control → Tools &amp; Logs → Export All to USB</strong> (~15s), or re-insert your install USB stick after a drive.
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div class="fld">
+                  <label for="f-project">Module</label>
+                  <select id="f-project" name="project">
+                    <option value="ioniqApp">IONIQ Tools (EV Telemetry, Climate, Precond, Buttons, UI)</option>
+                    <option value="addioCable-HyundaiCarplay">addioCable (Wireless CarPlay, Android Auto, Audio, HUD, Wi-Fi)</option>
+                    <option value="luce">Luce (Interior RGB Ambient Lighting)</option>
+                  </select>
+                </div>
+                <div class="fld">
+                  <label for="f-car">Vehicle &amp; Model Year</label>
+                  <input type="text" id="f-car" name="car" placeholder="e.g. 2024 Hyundai IONIQ 6 AWD (EU)" required maxlength="120">
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div class="fld">
+                  <label for="f-fw">Infotainment Firmware</label>
+                  <input type="text" id="f-fw" name="firmware" placeholder="e.g. CE_E.EUR.S5W_L...260820" maxlength="100">
+                </div>
+                <div class="fld">
+                  <label for="f-phone">Phone &amp; Installed Version</label>
+                  <input type="text" id="f-phone" name="phone" placeholder="e.g. iPhone 16 Pro iOS 18.2, AIO v1.2.105-beta7" maxlength="120">
+                </div>
+              </div>
+
+              <div class="fld">
+                <label for="f-title" id="lbl-title">One-line Summary</label>
+                <input type="text" id="f-title" name="title" placeholder="Short summary of what happened" required maxlength="140">
+              </div>
+
+              <div class="fld">
+                <label for="f-details" id="lbl-details">What happened &amp; steps to reproduce</label>
+                <textarea id="f-details" name="details" placeholder="Describe what happened on screen, whether you were on wireless CarPlay or Android Auto, and how to reproduce it..." required maxlength="8000"></textarea>
+              </div>
+
+              <div class="fld">
+                <label for="f-name">Name or Discord/Reddit Handle (optional, shown on public issue)</label>
+                <input type="text" id="f-name" name="nickname" placeholder="Optional" maxlength="60">
+              </div>
+
+              <div class="hp-wrap" aria-hidden="true">
+                <label for="f-website">Leave empty</label>
+                <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div id="intake-result" class="status-notice" role="status" aria-live="polite"></div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="btn-submit-direct">
+                  <span id="btn-submit-label">Submit Report Directly</span>
+                </button>
+                <button type="button" class="text-btn" id="btn-open-github">
+                  Or open with your GitHub account →
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Concierge 3-Column USB Studio -->
+    <section class="section" id="download">
+      <div class="wrap">
+        <div class="sec-intro">
+          <div class="sec-eyebrow mono">03 / USB STUDIO</div>
+          <div class="sec-title-row">
+            <h2>Build your <em>20-second</em> USB installer.</h2>
+            <p>
+              Pick your vehicle and package below. Live release assets are resolved directly from GitHub with
+              no terminal, compiler, or GitHub account required.
+            </p>
+          </div>
+        </div>
+
+        <div class="studio-ledger mono" aria-label="Live release ledger">
+          <div class="sledger-item">
+            <span class="sledger-k">addioCable</span>
+            <span class="sledger-v" id="ver-addio-stable">v1.2.104 / v1.2.105-beta7</span>
+          </div>
+          <div class="sledger-item">
+            <span class="sledger-k">IONIQ Tools</span>
+            <span class="sledger-v" id="ver-tools">v2.8.66 / v2.9.0-beta7</span>
+          </div>
+          <div class="sledger-item">
+            <span class="sledger-k">Luce</span>
+            <span class="sledger-v" id="ver-luce">v0.4.0</span>
+          </div>
+          <div class="sledger-item">
+            <span class="sledger-k">Partition safety</span>
+            <span class="sledger-v ok-text">Read-only rootfs untouched</span>
+          </div>
+        </div>
+
+        <div class="usm-grid">
+          <div class="usm-pane">
+            <div class="pane-hdr">
+              <span>01 / VEHICLE PROFILE</span>
+              <span class="mono">S5W_L</span>
+            </div>
+            <div class="car-list" id="car-rail"></div>
+          </div>
+
+          <div class="usm-pane">
+            <div class="pane-hdr">
+              <span>02 / USB PACKAGE</span>
+              <span class="mono" id="channel-label">Stable</span>
+            </div>
+            <div class="pkg-list" id="pkg-rows"></div>
+            <div class="channel-strip">
+              <div>
+                <div class="channel-strip-title">Release Track</div>
+                <div class="channel-strip-sub">Stable moves conservatively; Beta carries new UI &amp; vehicle support</div>
+              </div>
+              <div class="channel-toggle" role="group" aria-label="Release track">
+                <button type="button" class="ch-btn active" data-channel="stable">Stable</button>
+                <button type="button" class="ch-btn" data-channel="beta">Beta</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="usm-pane">
+            <div class="pane-hdr">
+              <span>03 / FLASH &amp; DEPLOY</span>
+              <span class="mono" id="dl-version-badge">v1.2.104</span>
+            </div>
+            <div class="dl-pane-body">
+              <div class="compat-note" id="car-compat-note">
+                <strong>Compatibility</strong>
+                <span id="car-compat-text"></span>
+              </div>
+
+              <div class="artifact-readout">
+                <div class="artifact-label mono">READY ARCHIVE</div>
+                <div class="artifact-name mono" id="dl-filename">IONIQ-AIO-USB-Install.zip</div>
+                <div class="artifact-meta" id="dl-filemeta"></div>
+              </div>
+
+              <a id="dl-primary-btn" href="https://github.com/LocalPaperAI/addioCable-HyundaiCarplay/releases/latest/download/IONIQ-AIO-USB-Install.zip" class="btn btn-primary btn-full">
+                <span id="dl-btn-label">Download IONIQ-AIO-USB-Install.zip</span>
+              </a>
+
+              <ol class="install-steps">
+                <li>
+                  <span class="step-idx mono">01</span>
+                  <span><strong>Unzip to USB root.</strong> Format any USB drive as FAT32 or exFAT and extract so <code>payload.sh</code> sits in the top folder.</span>
+                </li>
+                <li>
+                  <span class="step-idx mono">02</span>
+                  <span><strong>Plug in while parked.</strong> With the car ON and the infotainment booted, insert into the front data USB port (~20s).</span>
+                </li>
+                <li>
+                  <span class="step-idx mono">03</span>
+                  <span><strong>Unplug &amp; pair Bluetooth.</strong> Remove the stick when the unit reboots and pair your phone once over Bluetooth.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: 4-Part Architectural Monograph: Suite & Open Hardware Tooling -->
     <section class="section" id="suite">
       <div class="wrap">
         <div class="sec-intro">
-          <div class="sec-eyebrow mono">01 — ARCHITECTURE</div>
+          <div class="sec-eyebrow mono">04 / ARCHITECTURE</div>
           <div class="sec-title-row">
             <h2>Four native modules, engineered for <em>zero</em> flash wear.</h2>
             <p>
@@ -237,260 +556,11 @@
       </div>
     </section>
 
-    <!-- Concierge 3-Column USB Studio -->
-    <section class="section" id="download">
-      <div class="wrap">
-        <div class="sec-intro">
-          <div class="sec-eyebrow mono">02 — USB STUDIO</div>
-          <div class="sec-title-row">
-            <h2>Build your <em>20-second</em> USB installer.</h2>
-            <p>
-              Pick your vehicle and package below. Live release assets are resolved directly from GitHub —
-              no terminal, compiler, or GitHub account required.
-            </p>
-          </div>
-        </div>
-
-        <div class="studio-ledger mono" aria-label="Live release ledger">
-          <div class="sledger-item">
-            <span class="sledger-k">addioCable</span>
-            <span class="sledger-v" id="ver-addio-stable">v1.2.104 / v1.2.105-beta6</span>
-          </div>
-          <div class="sledger-item">
-            <span class="sledger-k">IONIQ Tools</span>
-            <span class="sledger-v" id="ver-tools">v2.8.66 / v2.9.0-beta6</span>
-          </div>
-          <div class="sledger-item">
-            <span class="sledger-k">Luce</span>
-            <span class="sledger-v" id="ver-luce">v0.4.0</span>
-          </div>
-          <div class="sledger-item">
-            <span class="sledger-k">Partition safety</span>
-            <span class="sledger-v ok-text">Read-only rootfs untouched</span>
-          </div>
-        </div>
-
-        <div class="usm-grid">
-          <div class="usm-pane">
-            <div class="pane-hdr">
-              <span>01 · VEHICLE PROFILE</span>
-              <span class="mono">S5W_L</span>
-            </div>
-            <div class="car-list" id="car-rail"></div>
-          </div>
-
-          <div class="usm-pane">
-            <div class="pane-hdr">
-              <span>02 · USB PACKAGE</span>
-              <span class="mono" id="channel-label">Stable</span>
-            </div>
-            <div class="pkg-list" id="pkg-rows"></div>
-            <div class="channel-strip">
-              <div>
-                <div class="channel-strip-title">Release Track</div>
-                <div class="channel-strip-sub">Stable moves conservatively; Beta carries new UI &amp; vehicle support</div>
-              </div>
-              <div class="channel-toggle" role="group" aria-label="Release track">
-                <button type="button" class="ch-btn active" data-channel="stable">Stable</button>
-                <button type="button" class="ch-btn" data-channel="beta">Beta</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="usm-pane">
-            <div class="pane-hdr">
-              <span>03 · FLASH &amp; DEPLOY</span>
-              <span class="mono" id="dl-version-badge">v1.2.104</span>
-            </div>
-            <div class="dl-pane-body">
-              <div class="compat-note" id="car-compat-note">
-                <strong>Compatibility</strong>
-                <span id="car-compat-text"></span>
-              </div>
-
-              <div class="artifact-readout">
-                <div class="artifact-label mono">READY ARCHIVE</div>
-                <div class="artifact-name mono" id="dl-filename">IONIQ-AIO-USB-Install.zip</div>
-                <div class="artifact-meta" id="dl-filemeta"></div>
-              </div>
-
-              <a id="dl-primary-btn" href="https://github.com/LocalPaperAI/addioCable-HyundaiCarplay/releases/latest/download/IONIQ-AIO-USB-Install.zip" class="btn btn-primary btn-full">
-                <span id="dl-btn-label">Download IONIQ-AIO-USB-Install.zip</span>
-              </a>
-
-              <ol class="install-steps">
-                <li>
-                  <span class="step-idx mono">01</span>
-                  <span><strong>Unzip to USB root.</strong> Format any USB drive as FAT32 or exFAT and extract so <code>payload.sh</code> sits in the top folder.</span>
-                </li>
-                <li>
-                  <span class="step-idx mono">02</span>
-                  <span><strong>Plug in while parked.</strong> With the car ON and the infotainment booted, insert into the front data USB port (~20s).</span>
-                </li>
-                <li>
-                  <span class="step-idx mono">03</span>
-                  <span><strong>Unplug &amp; pair Bluetooth.</strong> Remove the stick when the unit reboots and pair your phone once over Bluetooth.</span>
-                </li>
-              </ol>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Zero-Account Concierge Support Desk -->
-    <section class="section" id="support">
-      <div class="wrap">
-        <div class="sec-intro">
-          <div class="sec-eyebrow mono">03 — CONCIERGE DESK</div>
-          <div class="sec-title-row">
-            <h2>Report a bug or request a feature — <em>no account</em> needed.</h2>
-            <p>
-              Tickets go straight to our engineering tracker through our relay. Drop an exported
-              <code>bugreport.txt</code> to auto-detect your vehicle and scrub sensitive identifiers locally in your browser.
-            </p>
-          </div>
-        </div>
-
-        <div class="desk-grid">
-          <div class="desk-left">
-            <div class="mode-bar" role="tablist">
-              <button type="button" class="mode-tab intake-tab active" data-kind="bug">Bug Report</button>
-              <button type="button" class="mode-tab intake-tab" data-kind="feature">Feature Request</button>
-            </div>
-
-            <form id="intake-form" class="desk-form" novalidate>
-              <div id="log-drop-section">
-                <input type="file" id="log-file-input" accept=".txt,.log" hidden>
-                <div class="file-attach-bar" id="log-dropzone" tabindex="0" role="button" aria-label="Attach diagnostic log">
-                  <div>
-                    <div class="file-attach-title" id="dropzone-title">Drop bugreport.txt or INSTALL.log here (optional)</div>
-                    <div class="file-attach-sub" id="dropzone-sub">Client-side privacy scrubber strips Wi-Fi keys, 17-char VINs, and MAC addresses before upload</div>
-                  </div>
-                  <span class="choose-pill mono">Attach log</span>
-                </div>
-
-                <!-- Visible Client-Side Privacy Redaction X-Ray Ledger -->
-                <div class="redaction-xray mono" id="redaction-xray" hidden>
-                  <span class="xray-badge">LOCAL PRIVACY X-RAY</span>
-                  <span id="redaction-summary">0 VINs · 0 Wi-Fi keys · 0 MACs scrubbed locally</span>
-                </div>
-
-                <div class="log-hint">
-                  In the car: tap <strong>IONIQ Control → Tools &amp; Logs → Export All to USB</strong> (~15s), or re-insert your install USB stick after a drive.
-                </div>
-              </div>
-
-              <div class="row-2">
-                <div class="fld">
-                  <label for="f-project">Module</label>
-                  <select id="f-project" name="project">
-                    <option value="ioniqApp">IONIQ Tools (EV Telemetry, Climate, Precond, Buttons, UI)</option>
-                    <option value="addioCable-HyundaiCarplay">addioCable (Wireless CarPlay, Android Auto, Audio, HUD, Wi-Fi)</option>
-                    <option value="luce">Luce (Interior RGB Ambient Lighting)</option>
-                  </select>
-                </div>
-                <div class="fld">
-                  <label for="f-car">Vehicle &amp; Model Year</label>
-                  <input type="text" id="f-car" name="car" placeholder="e.g. 2024 Hyundai IONIQ 6 AWD (EU)" required maxlength="120">
-                </div>
-              </div>
-
-              <div class="row-2">
-                <div class="fld">
-                  <label for="f-fw">Infotainment Firmware</label>
-                  <input type="text" id="f-fw" name="firmware" placeholder="e.g. CE_E.EUR.S5W_L...260820" maxlength="100">
-                </div>
-                <div class="fld">
-                  <label for="f-phone">Phone &amp; Installed Version</label>
-                  <input type="text" id="f-phone" name="phone" placeholder="e.g. iPhone 16 Pro iOS 18.2 · AIO v1.2.105-beta6" maxlength="120">
-                </div>
-              </div>
-
-              <div class="fld">
-                <label for="f-title" id="lbl-title">One-line Summary</label>
-                <input type="text" id="f-title" name="title" placeholder="Short summary of what happened" required maxlength="140">
-              </div>
-
-              <div class="fld">
-                <label for="f-details" id="lbl-details">What happened &amp; steps to reproduce</label>
-                <textarea id="f-details" name="details" placeholder="Describe what happened on screen, whether you were on wireless CarPlay or Android Auto, and how to reproduce it..." required maxlength="8000"></textarea>
-              </div>
-
-              <div class="fld">
-                <label for="f-name">Name or Discord/Reddit Handle (optional, shown on public issue)</label>
-                <input type="text" id="f-name" name="nickname" placeholder="Optional" maxlength="60">
-              </div>
-
-              <div class="hp-wrap" aria-hidden="true">
-                <label for="f-website">Leave empty</label>
-                <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
-              </div>
-
-              <div id="intake-result" class="status-notice" role="status" aria-live="polite"></div>
-
-              <div class="form-actions">
-                <button type="submit" class="btn btn-primary" id="btn-submit-direct">
-                  <span id="btn-submit-label">Submit Report Directly</span>
-                </button>
-                <button type="button" class="text-btn" id="btn-open-github">
-                  Or open with your GitHub account →
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <div class="desk-right">
-            <div class="pane-hdr">
-              <span>LIVE PUBLIC TRACKER</span>
-              <span class="mono">GITHUB</span>
-            </div>
-            <div class="tracker-pane">
-              <div class="tracker-list" id="live-issues-feed">
-                <div class="tracker-empty">Loading recent engineering tickets...</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Monograph Colophon: Open-Source Funding & Italian Diabetes Research Pledge -->
-    <section class="section" id="donate">
-      <div class="wrap pledge-grid">
-        <div class="pledge-copy">
-          <div class="sec-eyebrow mono">04 — COLOPHON &amp; PLEDGE</div>
-          <h2>100% free software — transitioning hardware support to <em>diabetes research</em>.</h2>
-          <p>
-            <strong>addioCable</strong>, <strong>IONIQ Tools</strong>, <strong>Luce</strong>, <strong>Gen5W Atlas</strong>,
-            and <strong>Gen5W VM Bench</strong> are free open-source software under GPL-3.0. There are no paid tiers,
-            telemetry servers, license keys, or locked features.
-          </p>
-          <p>
-            Voluntary Ko-fi contributions currently fund test head units, 5 GHz USB Wi-Fi chipsets, and CAN-FD interfaces.
-            Once the suite reaches full steady-state across supported Gen5W_L vehicles, 100% of ongoing donations go
-            directly to an <strong>Italian Diabetes Research Lab</strong>.
-          </p>
-        </div>
-
-        <aside class="pledge-card">
-          <div class="pledge-card-kicker mono">VOLUNTARY CONTRIBUTION</div>
-          <div class="pledge-card-title">Support via Ko-fi</div>
-          <p>
-            One-time contribution via card, Apple Pay, or Google Pay. No Ko-fi account required.
-          </p>
-          <a href="https://ko-fi.com/iannedev" target="_blank" rel="noopener" class="btn btn-primary btn-full">
-            Contribute on Ko-fi →
-          </a>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Technical Notes & Owner FAQ -->
+    <!-- Section 05: Technical Notes & Owner FAQ -->
     <section class="section" id="faq">
       <div class="wrap">
         <div class="sec-intro compact">
-          <div class="sec-eyebrow mono">05 — OWNER NOTES</div>
+          <div class="sec-eyebrow mono">05 / OWNER NOTES</div>
           <h2>Technical Questions</h2>
         </div>
 
@@ -531,7 +601,7 @@
             <p>
               Either open <strong>IONIQ Control → Tools &amp; Logs → Export All to USB</strong> on the touchscreen (~15
               seconds, no reboot), use the dedicated <strong>Collect Diagnostic Logs</strong> USB package, or simply
-              re-insert your existing install USB stick after a drive — when the same version is already installed, it
+              re-insert your existing install USB stick after a drive: when the same version is already installed, it
               exports fresh redacted logs without re-flashing.
             </p>
           </details>
@@ -550,18 +620,18 @@
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" id="donate">
     <div class="wrap footer-inner">
       <div class="footer-copy">
-        <strong>LocalPaperAI</strong> · GPL-3.0-or-later · Independent open-source engineering project, unaffiliated with Hyundai, Kia, Genesis, Apple, or Google.
+        <strong>LocalPaperAI</strong> / GPL-3.0-or-later / Independent open-source engineering project, unaffiliated with Hyundai, Kia, Genesis, Apple, or Google.
       </div>
       <div class="footer-links mono">
+        <a href="https://ko-fi.com/iannedev" target="_blank" rel="noopener" class="footer-donate-link">♥ Donate on Ko-fi</a>
         <a href="https://github.com/LocalPaperAI/addioCable-HyundaiCarplay" target="_blank" rel="noopener">addioCable</a>
         <a href="https://github.com/LocalPaperAI/ioniqApp" target="_blank" rel="noopener">ioniqApp</a>
         <a href="https://github.com/LocalPaperAI/luce" target="_blank" rel="noopener">luce</a>
         <a href="https://github.com/LocalPaperAI/gen5w-atlas" target="_blank" rel="noopener">gen5w-atlas</a>
         <a href="https://github.com/LocalPaperAI/gen5w-vm-bench" target="_blank" rel="noopener">gen5w-vm-bench</a>
-        <a href="https://ko-fi.com/iannedev" target="_blank" rel="noopener">Ko-fi</a>
       </div>
     </div>
   </footer>
@@ -575,7 +645,7 @@
         <span class="dock-meta mono" id="dock-car-meta">260128 / 260820</span>
       </div>
 
-      <span class="dock-sep" aria-hidden="true">·</span>
+      <span class="dock-sep" aria-hidden="true">/</span>
 
       <a href="#download" class="dock-pkg" id="dock-pkg-name" title="Change USB package">All-in-One Bundle</a>
 
