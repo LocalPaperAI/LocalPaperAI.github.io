@@ -1,45 +1,50 @@
 /*
- * LocalPaperAI: Editorial Monograph (Day Default + Dark Mode + Guided Diagnostics)
+ * LocalPaperAI: Automotive Studio Interface (Day Default + Dark Mode + Guided Diagnostics)
  */
 (function () {
   "use strict";
 
+  var CHECK_SVG =
+    '<svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+    '<path d="M3.5 8.2 6.6 11.3 12.5 4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</svg>';
+
   var SCREENS = {
     wireless: {
       src: "assets/screens/tab-wireless.png",
-      tag: "01 / CarPlay & SSH (v2.9.0)",
-      text: "5 GHz wireless CarPlay & Android Auto, Apple/Google Maps EV battery routing (kWh & CCS2/NACS), and Cluster/HUD TBT filter."
+      tag: "CarPlay & SSH (v2.9.0)",
+      text: "5 GHz wireless CarPlay and Android Auto, Apple and Google Maps EV battery routing (kWh and CCS2/NACS), and Cluster/HUD turn-by-turn filter."
     },
     split: {
       src: "assets/screens/split-ev-dark.jpg",
-      tag: "02 / Split-Screen EV Telemetry",
-      text: "Real-time traction kW, per-km consumption bar graph, HV & 12V battery state, and cell temperatures beside Maps or Media."
+      tag: "Split-Screen EV Telemetry",
+      text: "Real-time traction kW, per-km consumption bar graph, HV and 12V battery state, and cell temperatures beside Maps or Media."
     },
     vehicle: {
       src: "assets/screens/tab-vehicle.png",
-      tag: "03 / 800V Preconditioning & Controls",
-      text: "Manual 1-tap and Google/Apple Maps automatic DC fast-charger battery heating, ISLA chime mute, HUD brightness, and Star (★) remap."
+      tag: "800V Preconditioning & Controls",
+      text: "Manual 1-tap and Google/Apple Maps automatic DC fast-charger battery heating, ISLA chime mute, HUD brightness, and Star button remap."
     },
     climate: {
       src: "assets/screens/tab-climate.png",
-      tag: "04 / Cold-Start & Bluelink Climate",
+      tag: "Cold-Start & Bluelink Climate",
       text: "Automatic heated or ventilated seats and steering wheel on cold ignition and during Bluelink remote climatization."
     },
     home: {
       src: "assets/screens/home-dark.png",
       fallbackSrc: "assets/screens/home-grid.jpg",
-      tag: "05 / Native Factory Home Grid",
+      tag: "Native Factory Home Grid",
       text: "IONIQ Control and on-screen Terminal tiles mounted cleanly into Hyundai eco3.0, Kia new2.0, and Genesis Home screens."
     },
     tools: {
       src: "assets/screens/tab-tools.png",
-      tag: "06 / Tools, CAN Logger & On-Screen Terminal",
-      text: "1-tap Export All to USB, live boot & service logs, CAN bus logger, custom boot logos, and full touch Terminal."
+      tag: "Tools, CAN Logger & Terminal",
+      text: "1-tap Export All to USB, live boot and service logs, CAN bus logger, custom boot logos, and full touch Terminal."
     },
     settings: {
       src: "assets/screens/tab-settings.png",
-      tag: "07 / Settings, Languages & OEM Themes",
-      text: "9 built-in languages (EN, IT, DE, FR, ES, SV, PL, SK, TR) and automatic Hyundai, Kia, and Genesis Day/Night palettes."
+      tag: "Settings, Languages & OEM Themes",
+      text: "9 built-in languages (EN, IT, DE, FR, ES, SV, PL, SK, TR) and automatic Hyundai, Kia, and Genesis Day and Night palettes."
     }
   };
 
@@ -47,7 +52,7 @@
     wireless: {
       repo: "addioCable-HyundaiCarplay",
       label: "Wireless CarPlay / Android Auto connection or Wi-Fi",
-      badge: "LOG RECOMMENDED",
+      badge: "Log Recommended",
       badgeCls: "needed",
       file: "Attach addioCable-bugreport.txt",
       text: "Export logs right after the disconnect or connection failure happens (before rebooting the screen if possible) so the live 5 GHz Wi-Fi and Bluetooth handshake trace is preserved.",
@@ -56,43 +61,43 @@
     audio: {
       repo: "addioCable-HyundaiCarplay",
       label: "Audio skip, stutter, or echo",
-      badge: "LOG RECOMMENDED",
+      badge: "Log Recommended",
       badgeCls: "needed",
       file: "Attach addioCable-bugreport.txt after the drive",
       text: "Export logs at the end of a drive where you heard audio skips and note roughly how many minutes into the drive it happened. The report includes cpaac-run.log frame and buffer timing counters.",
-      placeholder: "Mention which music/podcast app was playing, whether navigation voice was active, and roughly how many minutes into the drive skips occurred..."
+      placeholder: "Mention which music or podcast app was playing, whether navigation voice was active, and roughly how many minutes into the drive skips occurred..."
     },
     hud: {
       repo: "addioCable-HyundaiCarplay",
       label: "Cluster / AR-HUD directions or Now Playing",
-      badge: "LOG RECOMMENDED",
+      badge: "Log Recommended",
       badgeCls: "needed",
       file: "Start a route first, then export bugreport.txt",
       text: "Start active turn-by-turn guidance in Apple Maps, Google Maps, or ABRP, wait ~15 seconds while the cluster or HUD symptom is visible, then tap Export All to USB.",
-      placeholder: "Which navigation app (Apple Maps, Google Maps, ABRP, Waze) were you using, and what did the instrument cluster / HUD display?"
+      placeholder: "Which navigation app (Apple Maps, Google Maps, ABRP, Waze) were you using, and what did the instrument cluster or HUD display?"
     },
     ev: {
       repo: "ioniqApp",
       label: "800V Preconditioning, Climate, Seats, or EV Split-Screen",
-      badge: "LOG + OPTIONAL CAN TRACE",
+      badge: "Log + Optional CAN",
       badgeCls: "can",
       file: "Attach ioniqApp-bugreport.txt (turn on CAN Logger for missing values)",
-      text: "Standard logs cover preconditioning, Bluelink climate, and auto-heat. If a battery temperature, kW, or 12V reading is missing on your trim, record 60 seconds in Tools & Logs → CAN Logger before tapping Export All to USB.",
+      text: "Standard logs cover preconditioning, Bluelink climate, and auto-heat. If a battery temperature, kW, or 12V reading is missing on your trim, record 60 seconds in Tools & Logs > CAN Logger before tapping Export All to USB.",
       placeholder: "Which tile, temperature, or climate action did not behave as expected, and was the car driving, parked, or fast-charging?"
     },
     install: {
       repo: "addioCable-HyundaiCarplay",
       label: "USB stick refused to install or did not start",
-      badge: "ATTACH INSTALL.LOG",
+      badge: "Attach INSTALL.log",
       badgeCls: "needed",
       file: "Attach INSTALL.log from the root of your USB stick",
-      text: "Plug the install USB stick into your computer and pick INSTALL.log (or CONTROL.log) from the top folder. If no log file was created on the stick, confirm payload.sh sits directly in the USB root and ERIS/SINON is active.",
+      text: "Plug the install USB stick into your computer and pick INSTALL.log (or CONTROL.log) from the top folder. If no log file was created on the stick, confirm payload.sh sits directly in the USB root and ERIS or SINON is active.",
       placeholder: "Did an installation popup appear on the car screen, or did preflight report an unsupported firmware hash?"
     },
     ui: {
       repo: "ioniqApp",
       label: "Touchscreen layout, translation, or button behavior",
-      badge: "LOG OPTIONAL",
+      badge: "Log Optional",
       badgeCls: "optional",
       file: "No log file needed for visual or translation issues",
       text: "You can submit right away without attaching a file: just mention which tab, language, and setting you tapped. Attach ioniqApp-bugreport.txt only if a toggle failed to save.",
@@ -109,7 +114,7 @@
       brand: "hyundai",
       warn: false,
       noteTitle: "Hyundai IONIQ 6 (Car-Verified)",
-      note: "Road-verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, CarPlay Ultra, cluster & AR-HUD turn-by-turn, Now Playing artwork, 800V preconditioning, auto-heat, and CAN-FD EV telemetry."
+      note: "Road-verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, CarPlay Ultra, cluster and AR-HUD turn-by-turn, Now Playing artwork, 800V preconditioning, auto-heat, and CAN-FD EV telemetry."
     },
     {
       id: "ioniq5",
@@ -119,7 +124,7 @@
       brand: "hyundai",
       warn: false,
       noteTitle: "Hyundai IONIQ 5 Gen5W_L (Car-Verified)",
-      note: "Road-verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, CarPlay Ultra, AR-HUD + cluster turn-by-turn, Apple Maps EV routing, 800V preconditioning, and EV dashboard."
+      note: "Road-verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, CarPlay Ultra, AR-HUD and cluster turn-by-turn, Apple Maps EV routing, 800V preconditioning, and EV dashboard."
     },
     {
       id: "ev6_wifi",
@@ -129,7 +134,7 @@
       brand: "kia",
       warn: false,
       noteTitle: "Kia EV6 Wi-Fi Equipped (Car-Verified)",
-      note: "Road-verified on 260128 and 260820: Wireless CarPlay & Android Auto, cluster + AR-HUD turn-by-turn, Kia UI palette, 800V battery preconditioning, and split-screen EV telemetry."
+      note: "Road-verified on 260128 and 260820: Wireless CarPlay and Android Auto, cluster and AR-HUD turn-by-turn, Kia UI palette, 800V battery preconditioning, and split-screen EV telemetry."
     },
     {
       id: "ev6_usb",
@@ -139,7 +144,7 @@
       brand: "kia",
       warn: true,
       noteTitle: "Kia EV6 without internal Wi-Fi (vbtd-63)",
-      note: "Car-verified on 260128 & 260820 with a 5 GHz USB Wi-Fi adapter (TP-Link Archer T3U or T2U) plugged through an unpowered USB 2.0 data hub. Without the adapter inserted, wired projection stays 100% stock."
+      note: "Car-verified on 260128 and 260820 with a 5 GHz USB Wi-Fi adapter (TP-Link Archer T3U or T2U) plugged through an unpowered USB 2.0 data hub. Without the adapter inserted, wired projection stays 100% stock."
     },
     {
       id: "inster",
@@ -149,7 +154,7 @@
       brand: "hyundai",
       warn: false,
       noteTitle: "Hyundai Inster / Casper Electric (Car-Verified)",
-      note: "Road-verified on 260128 and 260820: Wireless CarPlay & Android Auto, 2D cluster turn-by-turn, Inster 0x558/0x227 battery preconditioning, and 2D M-CAN EV telemetry."
+      note: "Road-verified on 260128 and 260820: Wireless CarPlay and Android Auto, 2D cluster turn-by-turn, Inster 0x558/0x227 battery preconditioning, and 2D M-CAN EV telemetry."
     },
     {
       id: "kona",
@@ -159,7 +164,7 @@
       brand: "hyundai",
       warn: false,
       noteTitle: "Hyundai Kona Electric MY21-23 (Car-Verified)",
-      note: "Road-verified on 260128 and 260820: Wireless projection, cluster turn-by-turn, and full 2D M-CAN EV telemetry (HV SoC, range, traction/climate/battery-care kW, outside °C, and 12V SoC)."
+      note: "Road-verified on 260128 and 260820: Wireless projection, cluster turn-by-turn, and full 2D M-CAN EV telemetry (HV SoC, range, traction/climate/battery-care kW, outside temp, and 12V SoC)."
     },
     {
       id: "tucson",
@@ -169,7 +174,7 @@
       brand: "hyundai",
       warn: false,
       noteTitle: "Hyundai Tucson NX4 (Car-Verified)",
-      note: "Road-verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, 3Gen digital cluster turn-by-turn (Apple Maps, Google Maps & ABRP), Now Playing, and automatic ICE/HEV IONIQ Tools mode."
+      note: "Road-verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, 3Gen digital cluster turn-by-turn (Apple Maps, Google Maps, and ABRP), Now Playing, and automatic ICE/HEV IONIQ Tools mode."
     },
     {
       id: "elantra",
@@ -348,7 +353,6 @@
     try { localStorage.setItem("lp_site_brand_v2", state.brand); } catch (e) {}
   }
 
-  // Default to "day" theme unless user explicitly chose "dark" under the new v2 key
   try {
     var savedMode = localStorage.getItem("lp_site_mode_v2");
     setTheme(savedMode === "dark" ? "dark" : "day");
@@ -365,7 +369,7 @@
     var fileEl = document.getElementById("advice-file");
     var textEl = document.getElementById("advice-text");
     if (badge) {
-      badge.className = "advice-badge mono " + g.badgeCls;
+      badge.className = "advice-badge " + g.badgeCls;
       badge.textContent = g.badge;
     }
     if (fileEl) fileEl.textContent = g.file;
@@ -403,7 +407,7 @@
     document.getElementById("btn-submit-label").textContent = feat ? "Submit Feature Request" : "Submit Report Directly";
     if (!state.attachedLogName) {
       document.getElementById("dropzone-title").textContent = feat
-        ? "Attach sample CAN / diagnostic log (optional)"
+        ? "Attach sample CAN or diagnostic log (optional)"
         : "Attach bugreport.txt or INSTALL.log (optional)";
     }
     var det = document.getElementById("f-details");
@@ -547,7 +551,7 @@
 
       var chk = document.createElement("div");
       chk.className = "usm-chk";
-      chk.textContent = "✓";
+      chk.innerHTML = CHECK_SVG;
 
       var body = document.createElement("div");
       var title = document.createElement("div");
@@ -557,8 +561,8 @@
       title.appendChild(ts);
       if (pkg.tag) {
         var tg = document.createElement("span");
-        tg.className = "pkg-note-tag mono";
-        tg.textContent = "/ " + pkg.tag;
+        tg.className = "pkg-note-tag";
+        tg.textContent = "(" + pkg.tag + ")";
         title.appendChild(tg);
       }
       var sub = document.createElement("div");
@@ -602,7 +606,6 @@
     document.getElementById("dl-primary-btn").href = dl.url;
     document.getElementById("dl-btn-label").textContent = "Download " + state.selectedPkg.asset;
 
-    // Sync Persistent Bottom USB Quick-Flash Dock
     document.getElementById("dock-car-name").textContent = state.selectedCar.name;
     document.getElementById("dock-car-meta").textContent = state.selectedCar.meta;
     document.getElementById("dock-pkg-name").textContent = state.selectedPkg.shortTitle;
@@ -734,14 +737,14 @@
 
       var left = document.createElement("div");
       var top = document.createElement("div");
-      top.className = "ticket-top mono";
+      top.className = "ticket-top";
 
       var kp = document.createElement("span");
       kp.className = "kind-pill " + (it.kind === "feature" ? "feature" : "bug");
-      kp.textContent = it.kind === "feature" ? "FEATURE" : "BUG";
+      kp.textContent = it.kind === "feature" ? "Feature" : "Bug";
 
       var rp = document.createElement("span");
-      rp.className = "ticket-repo";
+      rp.className = "ticket-repo mono";
       rp.textContent = it.repo + " #" + it.number + (it.comments ? " (" + it.comments + " replies)" : "");
 
       top.appendChild(kp);
@@ -774,6 +777,16 @@
     });
   }
 
+  function setCardLink(el, lblEl, href, text) {
+    if (!el) return;
+    el.href = href;
+    if (lblEl) {
+      lblEl.textContent = text;
+    } else {
+      el.textContent = text;
+    }
+  }
+
   function renderLabFeed(data) {
     var lab = (data && data.lab) || {};
     var runs = Array.isArray(data && data.runs) ? data.runs : [];
@@ -800,66 +813,64 @@
     var cardDetail = document.getElementById("lab-card-detail");
     var cardUpdated = document.getElementById("lab-card-updated");
     var cardLink = document.getElementById("lab-card-link");
+    var cardLinkLbl = document.getElementById("lab-card-link-lbl");
 
     if (runningRun) {
       var buildHeadline = "Building " + runningRun.repo + ": " + (runningRun.title || runningRun.name);
       heroDot.className = "live-dot building";
-      heroBadge.className = "live-tag building mono";
-      heroBadge.textContent = "BUILDING NOW";
+      heroBadge.className = "live-tag building";
+      heroBadge.textContent = "Building Now";
       heroText.textContent = buildHeadline;
 
       cardDot.className = "live-dot building";
       if (cardPill) cardPill.className = "lab-status-pill building";
-      cardState.textContent = "CI BUILD IN PROGRESS";
+      cardState.textContent = "CI Build in Progress";
       cardMod.textContent = runningRun.repo;
       cardFocus.textContent = buildHeadline;
       cardDetail.textContent = (lab.focus ? "Bench focus: " + lab.focus : "Compiling and running automated vehicle matrix checks on GitHub Actions.");
       cardUpdated.textContent = "Started " + timeAgo(runningRun.at);
-      cardLink.href = runningRun.url || "https://github.com/LocalPaperAI";
-      cardLink.textContent = "Inspect live build ↗";
+      setCardLink(cardLink, cardLinkLbl, runningRun.url || "https://github.com/LocalPaperAI", "Inspect live build");
     } else if (lab.state === "active" && lab.focus) {
       heroDot.className = "live-dot active";
-      heroBadge.className = "live-tag mono";
-      heroBadge.textContent = "LIVE LAB";
+      heroBadge.className = "live-tag";
+      heroBadge.textContent = "Live Lab";
       heroText.textContent = (lab.ref ? lab.ref + ": " : "") + lab.focus;
 
       cardDot.className = "live-dot active";
       if (cardPill) cardPill.className = "lab-status-pill";
-      cardState.textContent = "ACTIVE IN LAB";
+      cardState.textContent = "Active in Lab";
       cardMod.textContent = lab.ref || lab.module || "Gen5W Lab";
       cardFocus.textContent = lab.focus;
       cardDetail.textContent = lab.detail || "Verifying behavior against real Gen5W_L firmware and vehicle logs.";
       cardUpdated.textContent = "Updated " + timeAgo(lab.updatedAt);
-      cardLink.href = lab.url || "https://github.com/LocalPaperAI";
-      cardLink.textContent = lab.url ? "Open active ticket ↗" : "View repositories ↗";
+      setCardLink(cardLink, cardLinkLbl, lab.url || "https://github.com/LocalPaperAI", lab.url ? "Open active ticket" : "View repositories");
     } else {
       var latestCommit = commits[0];
       var standbyLine = latestCommit
         ? ("Latest landed in " + latestCommit.repo + ": " + latestCommit.message)
         : "Monitoring new bug reports, feature requests, and test logs";
       heroDot.className = "live-dot";
-      heroBadge.className = "live-tag standby mono";
-      heroBadge.textContent = "LAB READY";
+      heroBadge.className = "live-tag standby";
+      heroBadge.textContent = "Lab Ready";
       heroText.textContent = standbyLine;
 
       cardDot.className = "live-dot";
       if (cardPill) cardPill.className = "lab-status-pill standby";
-      cardState.textContent = "BENCH ON STANDBY";
+      cardState.textContent = "Bench on Standby";
       cardMod.textContent = "Gen5W VM Bench";
       cardFocus.textContent = lab.focus || "Monitoring incoming bug reports, feature requests, and pre-release road tests.";
       cardDetail.textContent = latestCommit
         ? ("Most recent commit (" + timeAgo(latestCommit.at) + "): " + latestCommit.repo + " " + latestCommit.sha + " / " + latestCommit.message)
         : "Submit a bug report or feature request below to trigger triage.";
       cardUpdated.textContent = latestCommit ? ("Last commit " + timeAgo(latestCommit.at)) : "Watching live";
-      cardLink.href = (latestCommit && latestCommit.url) || "https://github.com/LocalPaperAI";
-      cardLink.textContent = "View latest commits ↗";
+      setCardLink(cardLink, cardLinkLbl, (latestCommit && latestCommit.url) || "https://github.com/LocalPaperAI", "View latest commits");
     }
 
     var streamItems = [];
     runs.forEach(function (r) {
       if (r.status === "in_progress" || r.status === "queued") {
         streamItems.push({
-          badge: "BUILDING",
+          badge: "BUILD",
           cls: "running",
           text: r.name + ": " + (r.title || r.branch),
           sub: r.repo + " (" + r.status.replace("_", " ") + ")",
@@ -1167,6 +1178,17 @@
     });
   }
 
+  // Also support ?theme=dark or ?brand=kia|genesis query param for direct linking & automated audits
+  try {
+    var qp = new URLSearchParams(window.location.search);
+    if (qp.get("theme") === "dark" || qp.get("theme") === "day") {
+      setTheme(qp.get("theme"));
+    }
+    if (qp.get("brand")) {
+      setBrand(qp.get("brand"));
+    }
+  } catch (e) {}
+
   function readPayload() {
     var rawDetails = document.getElementById("f-details").value.trim();
     var symInfo = SYMPTOM_GUIDES[state.symptom];
@@ -1257,13 +1279,13 @@
           document.getElementById("f-details").value = "";
           refreshLabAndTickets();
         } else {
-          showNotice("err", escapeHtml((res.d && res.d.error) || "Relay error.") + ' <a href="' + escapeHtml(ghFallbackUrl(p)) + '" target="_blank" rel="noopener">Open pre-filled ticket on GitHub →</a>');
+          showNotice("err", escapeHtml((res.d && res.d.error) || "Relay error.") + ' <a href="' + escapeHtml(ghFallbackUrl(p)) + '" target="_blank" rel="noopener">Open pre-filled ticket on GitHub</a>');
         }
       })
       .catch(function () {
         btn.disabled = false;
         lbl.textContent = prev;
-        showNotice("err", 'Relay unreachable. <a href="' + escapeHtml(ghFallbackUrl(p)) + '" target="_blank" rel="noopener">Open pre-filled ticket on GitHub →</a>');
+        showNotice("err", 'Relay unreachable. <a href="' + escapeHtml(ghFallbackUrl(p)) + '" target="_blank" rel="noopener">Open pre-filled ticket on GitHub</a>');
       });
   });
 })();
