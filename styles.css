@@ -1390,6 +1390,15 @@ details.howto-logs[open] .howto-toggle {
   border-color: var(--ok);
 }
 
+.file-attach-bar.missing {
+  border-color: var(--err);
+}
+
+.file-attach-bar.missing .choose-pill {
+  border-color: var(--err-border);
+  color: var(--err);
+}
+
 .file-attach-copy {
   max-width: 54ch;
 }

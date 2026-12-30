@@ -52,7 +52,7 @@
     wireless: {
       repo: "addioCable-HyundaiCarplay",
       label: "Wireless CarPlay / Android Auto connection or Wi-Fi",
-      badge: "Log Recommended",
+      badge: "Log Required",
       badgeCls: "needed",
       file: "Attach addioCable-bugreport.txt",
       text: "Export logs right after the disconnect or connection failure happens (before rebooting the screen if possible) so the live 5 GHz Wi-Fi and Bluetooth handshake trace is preserved.",
@@ -61,7 +61,7 @@
     audio: {
       repo: "addioCable-HyundaiCarplay",
       label: "Audio skip, stutter, or echo",
-      badge: "Log Recommended",
+      badge: "Log Required",
       badgeCls: "needed",
       file: "Attach addioCable-bugreport.txt after the drive",
       text: "Export logs at the end of a drive where you heard audio skips and note roughly how many minutes into the drive it happened. The report includes cpaac-run.log frame and buffer timing counters.",
@@ -70,16 +70,16 @@
     hud: {
       repo: "addioCable-HyundaiCarplay",
       label: "Cluster / AR-HUD directions or Now Playing",
-      badge: "Log Recommended",
+      badge: "Log Required",
       badgeCls: "needed",
-      file: "Start a route first, then export bugreport.txt",
+      file: "Start a route first, then attach addioCable-bugreport.txt",
       text: "Start active turn-by-turn guidance in Apple Maps, Google Maps, or ABRP, wait ~15 seconds while the cluster or HUD symptom is visible, then tap Export All to USB.",
       placeholder: "Which navigation app (Apple Maps, Google Maps, ABRP, Waze) were you using, and what did the instrument cluster or HUD display?"
     },
     ev: {
       repo: "ioniqApp",
       label: "800V Preconditioning, Climate, Seats, or EV Split-Screen",
-      badge: "Log + Optional CAN",
+      badge: "Log Required (+ Optional CAN)",
       badgeCls: "can",
       file: "Attach ioniqApp-bugreport.txt (turn on CAN Logger for missing values)",
       text: "Standard logs cover preconditioning, Bluelink climate, and auto-heat. If a battery temperature, kW, or 12V reading is missing on your trim, record 60 seconds in Tools & Logs > CAN Logger before tapping Export All to USB.",
@@ -88,7 +88,7 @@
     install: {
       repo: "addioCable-HyundaiCarplay",
       label: "USB stick refused to install or did not start",
-      badge: "Attach INSTALL.log",
+      badge: "Log Required",
       badgeCls: "needed",
       file: "Attach INSTALL.log from the root of your USB stick",
       text: "Plug the install USB stick into your computer and pick INSTALL.log (or CONTROL.log) from the top folder. If no log file was created on the stick, confirm payload.sh sits directly in the USB root and ERIS or SINON is active.",
@@ -97,10 +97,10 @@
     ui: {
       repo: "ioniqApp",
       label: "Touchscreen layout, translation, or button behavior",
-      badge: "Log Optional",
-      badgeCls: "optional",
-      file: "No log file needed for visual or translation issues",
-      text: "You can submit right away without attaching a file: just mention which tab, language, and setting you tapped. Attach ioniqApp-bugreport.txt only if a toggle failed to save.",
+      badge: "Log Required",
+      badgeCls: "needed",
+      file: "Attach ioniqApp-bugreport.txt from Export All to USB",
+      text: "Tap Export All to USB in Tools & Logs (~15 seconds, no reboot) and attach ioniqApp-bugreport.txt so we have your exact vehicle model, firmware build, installed version, and active config.",
       placeholder: "Which tab, language, or physical button (Star, MAP, MODE) was involved, and what happened when you tapped it?"
     }
   };
@@ -406,9 +406,11 @@
     document.getElementById("lbl-details").textContent = feat ? "Proposed behavior & use case" : "What happened & steps to reproduce";
     document.getElementById("btn-submit-label").textContent = feat ? "Submit Feature Request" : "Submit Report Directly";
     if (!state.attachedLogName) {
+      var dzEl = document.getElementById("log-dropzone");
+      if (dzEl && feat) dzEl.classList.remove("missing");
       document.getElementById("dropzone-title").textContent = feat
         ? "Attach sample CAN or diagnostic log (optional)"
-        : "Attach bugreport.txt or INSTALL.log (optional)";
+        : "Attach bugreport.txt or INSTALL.log (required for bug reports)";
     }
     var det = document.getElementById("f-details");
     if (det) {
@@ -1135,6 +1137,7 @@
       }
       state.attachedLogName = f.name;
       state.attachedLogText = finalLog;
+      dz.classList.remove("missing");
       dz.classList.add("loaded");
       document.getElementById("dropzone-title").textContent =
         f.name + " (" + Math.max(1, Math.round(finalLog.length / 1024)) + " KB ready)" + trimmedNote;
@@ -1237,8 +1240,24 @@
       "&body=" + encodeURIComponent(body.join("\n"));
   }
 
+  function requireBugLogOrWarn(p) {
+    if (p.kind !== "bug") return true;
+    if (p.logText && p.logText.trim().length >= 20) return true;
+    dz.classList.add("missing");
+    var drawer = document.getElementById("howto-logs-drawer");
+    if (drawer) drawer.open = true;
+    showNotice(
+      "err",
+      "A diagnostic log file is required for bug reports. Attach <strong>addioCable-bugreport.txt</strong>, <strong>ioniqApp-bugreport.txt</strong>, or <strong>INSTALL.log</strong> above (see the 3 ways to export logs from your car in 15 seconds)."
+    );
+    if (dz.scrollIntoView) dz.scrollIntoView({ behavior: "smooth", block: "center" });
+    dz.focus();
+    return false;
+  }
+
   document.getElementById("btn-open-github").addEventListener("click", function () {
     var p = readPayload();
+    if (!requireBugLogOrWarn(p)) return;
     if (!p.title) {
       showNotice("err", "Enter a summary line first.");
       document.getElementById("f-title").focus();
@@ -1250,6 +1269,7 @@
   document.getElementById("intake-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var p = readPayload();
+    if (!requireBugLogOrWarn(p)) return;
     if (!p.car || !p.title || !p.details) {
       showNotice("err", "Fill in vehicle, summary, and details before submitting.");
       return;

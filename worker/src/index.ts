@@ -693,6 +693,17 @@ export default {
       .slice(0, 64);
     const fullLog = payload.logText ? scrubLogText(payload.logText.slice(0, 260_000)) : "";
 
+    if (!isFeature && fullLog.trim().length < 20) {
+      return jsonResponse(
+        {
+          ok: false,
+          error: "A diagnostic log file (bugreport.txt or INSTALL.log) is required for bug reports.",
+        },
+        400,
+        cors
+      );
+    }
+
     const bodyLines: string[] = [
       `> Submitted via the [LocalPaperAI Web Portal](https://localpaperai.github.io/)${
         nickname ? ` by **${nickname.replace(/[@<>]/g, "")}**` : " (no GitHub account)"
