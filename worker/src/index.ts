@@ -705,7 +705,7 @@ export default {
     }
 
     const bodyLines: string[] = [
-      `> Submitted via the [LocalPaperAI Web Portal](https://localpaperai.github.io/)${
+      `> Submitted via the [LocalPaper Web Portal](https://localpaperai.github.io/)${
         nickname ? ` by **${nickname.replace(/[@<>]/g, "")}**` : " (no GitHub account)"
       }`,
       "",
