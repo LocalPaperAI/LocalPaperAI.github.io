@@ -1,137 +1,173 @@
 /*
- * LocalPaperAI Gen5W_L Portal
+ * LocalPaperAI — Option 4: Night-Drive Editorial Monograph
+ * Interactive vehicle quick-picker, OEM night illumination, real 1920x720 screenshot switcher,
+ * persistent bottom Quick-Flash Dock, live GitHub release resolver, and zero-account Concierge Desk.
  */
 (function () {
   "use strict";
 
   var SCREENS = {
     wireless: {
-      src: "assets/screens/tab-wireless.png",
-      tag: "CarPlay & SSH (v2.9.0 USM)",
-      text: "Live wireless projection toggle, 5 GHz radio controls, and dual-display preview."
-    },
-    climate: {
-      src: "assets/screens/tab-climate.png",
-      tag: "Climate",
-      text: "Cold-ignition auto-heated seats and steering wheel, plus Bluelink remote climate seat heating."
-    },
-    vehicle: {
-      src: "assets/screens/tab-vehicle.png",
-      tag: "Vehicle & Controls",
-      text: "DC fast-charger battery preconditioning, HUD auto-brightness, ISLA mute, and physical button remapping."
+      nightSrc: "assets/screens/tab-wireless.png",
+      daySrc: "assets/screens/tab-wireless.png",
+      tag: "01 · CarPlay & SSH (v2.9.0)",
+      text: "5 GHz wireless CarPlay & Android Auto, Apple/Google Maps EV battery routing (kWh & CCS2/NACS), and Cluster/HUD TBT filter."
     },
     split: {
-      src: "assets/screens/split-ev.jpg",
-      tag: "Split-Screen EV Telemetry",
-      text: "Live traction power, cell/outside temperatures, 12V SoC, efficiency history, and arrival SoC beside CarPlay or Maps."
+      nightSrc: "assets/screens/split-ev-dark.jpg",
+      daySrc: "assets/screens/split-ev.jpg",
+      tag: "02 · Split-Screen EV Telemetry",
+      text: "Real-time traction kW, per-km consumption bar graph, HV & 12V battery state, and cell temperatures beside Maps or Media."
+    },
+    vehicle: {
+      nightSrc: "assets/screens/tab-vehicle.png",
+      daySrc: "assets/screens/tab-vehicle.png",
+      tag: "03 · 800V Preconditioning & Controls",
+      text: "Manual 1-tap and Google/Apple Maps automatic DC fast-charger battery heating, ISLA chime mute, HUD brightness, and Star (★) remap."
+    },
+    climate: {
+      nightSrc: "assets/screens/tab-climate.png",
+      daySrc: "assets/screens/tab-climate.png",
+      tag: "04 · Cold-Start & Bluelink Climate",
+      text: "Automatic heated or ventilated seats and steering wheel on cold ignition and during Bluelink remote climatization."
     },
     home: {
-      src: "assets/screens/home-grid.jpg",
-      tag: "Home Screen Tile",
-      text: "Movable native tile integrated into Hyundai eco3.0, new2.0, Kia, and Genesis Home grids."
+      nightSrc: "assets/screens/home-dark.png",
+      fallbackSrc: "assets/screens/home-grid.jpg",
+      daySrc: "assets/screens/home-grid.jpg",
+      tag: "05 · Native Factory Home Grid",
+      text: "IONIQ Control and on-screen Terminal tiles mounted cleanly into Hyundai eco3.0, Kia new2.0, and Genesis Home screens."
+    },
+    tools: {
+      nightSrc: "assets/screens/tab-tools.png",
+      daySrc: "assets/screens/terminal-day.jpg",
+      tag: "06 · Tools, CAN Logger & On-Screen Terminal",
+      text: "1-tap Export All to USB, live boot & service logs, CAN bus logger, custom boot logos, and full touch Terminal."
     },
     settings: {
-      src: "assets/screens/tab-settings.png",
-      tag: "Settings & Localization",
-      text: "9 languages (EN, IT, DE, FR, ES, SV, PL, SK, TR) and automatic OEM Day/Night palettes."
+      nightSrc: "assets/screens/tab-settings.png",
+      daySrc: "assets/screens/tab-settings.png",
+      tag: "07 · Settings, Languages & OEM Themes",
+      text: "9 built-in languages (EN, IT, DE, FR, ES, SV, PL, SK, TR) and automatic Hyundai, Kia, and Genesis Day/Night palettes."
     }
   };
 
   var CARS = [
     {
       id: "ioniq6",
+      shortName: "IONIQ 6",
       name: "Hyundai IONIQ 6",
       meta: "CE_E · 260128 / 260820",
       theme: "hyundai",
       warn: false,
-      noteTitle: "Hyundai IONIQ 6",
-      note: "Verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, CarPlay Ultra, cluster & HUD turn-by-turn, Now Playing artwork, preconditioning, auto-heat, and CAN-FD EV telemetry."
+      noteTitle: "Hyundai IONIQ 6 (Car-Verified)",
+      note: "Road-verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, CarPlay Ultra, cluster & AR-HUD turn-by-turn, Now Playing artwork, 800V preconditioning, auto-heat, and CAN-FD EV telemetry."
     },
     {
       id: "ioniq5",
+      shortName: "IONIQ 5",
       name: "Hyundai IONIQ 5",
       meta: "NE_E · 260128 / 260820",
       theme: "hyundai",
       warn: false,
-      noteTitle: "Hyundai IONIQ 5 (Gen5W_L)",
-      note: "Verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, CarPlay Ultra, HUD + cluster turn-by-turn, Apple Maps EV routing, preconditioning, and EV dashboard."
-    },
-    {
-      id: "inster",
-      name: "Hyundai Inster / Casper",
-      meta: "AX_E · 260128 / 260820",
-      theme: "hyundai",
-      warn: false,
-      noteTitle: "Hyundai Inster / Casper Electric",
-      note: "Verified on 260128 and 260820: Wireless CarPlay & Android Auto, 2D cluster turn-by-turn, Inster 0x558/0x227 battery preconditioning, and 2D M-CAN EV telemetry."
-    },
-    {
-      id: "kona",
-      name: "Hyundai Kona Electric",
-      meta: "OS_E_PE · 260128 / 260820",
-      theme: "hyundai",
-      warn: false,
-      noteTitle: "Hyundai Kona Electric (MY21–23 Gen5W_L)",
-      note: "Verified on 260128 and 260820: Wireless projection, cluster turn-by-turn, and 2D M-CAN EV telemetry (SoC, range, outside temperature, 12V SoC, and LDC power)."
+      noteTitle: "Hyundai IONIQ 5 Gen5W_L (Car-Verified)",
+      note: "Road-verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, CarPlay Ultra, AR-HUD + cluster turn-by-turn, Apple Maps EV routing, 800V preconditioning, and EV dashboard."
     },
     {
       id: "ev6_wifi",
+      shortName: "EV6",
       name: "Kia EV6 (built-in Wi-Fi)",
       meta: "CV · 260128 / 260820",
       theme: "kia",
       warn: false,
-      noteTitle: "Kia EV6 (Wi-Fi Equipped)",
-      note: "Verified on 260128 and 260820: Wireless CarPlay & Android Auto, cluster + HUD turn-by-turn, Kia UI theme, battery preconditioning, and EV dashboard."
+      noteTitle: "Kia EV6 — Wi-Fi Equipped (Car-Verified)",
+      note: "Road-verified on 260128 and 260820: Wireless CarPlay & Android Auto, cluster + AR-HUD turn-by-turn, Kia UI palette, 800V battery preconditioning, and split-screen EV telemetry."
     },
     {
       id: "ev6_usb",
+      shortName: "EV6 USB Wi-Fi",
       name: "Kia EV6 (no built-in Wi-Fi)",
       meta: "vbtd-63 + USB Wi-Fi",
       theme: "kia",
       warn: true,
-      noteTitle: "Kia EV6 without built-in Wi-Fi",
-      note: "Requires a supported 5 GHz USB Wi-Fi adapter (TP-Link Archer T3U or T2U) connected through an unpowered USB 2.0 data hub on 260128 or 260820. Without the adapter plugged in, wired projection stays stock."
+      noteTitle: "Kia EV6 without internal Wi-Fi (vbtd-63)",
+      note: "Car-verified on 260128 & 260820 with a 5 GHz USB Wi-Fi adapter (TP-Link Archer T3U or T2U) plugged through an unpowered USB 2.0 data hub. Without the adapter inserted, wired projection stays 100% stock."
     },
     {
-      id: "tucson_elantra",
-      name: "Hyundai Tucson / Elantra / i30",
-      meta: "NX4 · CN7_PE",
+      id: "inster",
+      shortName: "Inster",
+      name: "Hyundai Inster / Casper",
+      meta: "AX_E · 260128 / 260820",
       theme: "hyundai",
       warn: false,
-      noteTitle: "Hyundai Tucson (NX4) & Elantra / i30 Sedan (CN7_PE)",
-      note: "Verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, cluster turn-by-turn, Now Playing, and IONIQ Tools (automatic ICE/HEV mode)."
+      noteTitle: "Hyundai Inster / Casper Electric (Car-Verified)",
+      note: "Road-verified on 260128 and 260820: Wireless CarPlay & Android Auto, 2D cluster turn-by-turn, Inster 0x558/0x227 battery preconditioning, and 2D M-CAN EV telemetry."
+    },
+    {
+      id: "kona",
+      shortName: "Kona EV",
+      name: "Hyundai Kona Electric",
+      meta: "OS_E_PE · 260128 / 260820",
+      theme: "hyundai",
+      warn: false,
+      noteTitle: "Hyundai Kona Electric MY21–23 (Car-Verified)",
+      note: "Road-verified on 260128 and 260820: Wireless projection, cluster turn-by-turn, and full 2D M-CAN EV telemetry (HV SoC, range, traction/climate/battery-care kW, outside °C, and 12V SoC)."
+    },
+    {
+      id: "tucson",
+      shortName: "Tucson",
+      name: "Hyundai Tucson (NX4)",
+      meta: "NX4 · 260128 / 260820",
+      theme: "hyundai",
+      warn: false,
+      noteTitle: "Hyundai Tucson NX4 (Car-Verified)",
+      note: "Road-verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, 3Gen digital cluster turn-by-turn (Apple Maps, Google Maps & ABRP), Now Playing, and automatic ICE/HEV IONIQ Tools mode."
+    },
+    {
+      id: "elantra",
+      shortName: "Elantra / i30",
+      name: "Hyundai Elantra / i30 Sedan",
+      meta: "CN7_PE · 260128 / 260820",
+      theme: "hyundai",
+      warn: false,
+      noteTitle: "Hyundai Elantra / i30 Sedan CN7_PE (Car-Verified)",
+      note: "Road-verified on 260128 and 260820: Wireless CarPlay, Wireless Android Auto, cluster turn-by-turn, Now Playing, and IONIQ Tools (automatic ICE/HEV profile)."
     },
     {
       id: "sportage",
+      shortName: "Sportage",
       name: "Kia Sportage (NQ5)",
       meta: "260128 / 260820 / 260319 Beta",
       theme: "kia",
       warn: true,
-      noteTitle: "Kia Sportage (NQ5)",
-      note: "Builds 260128 and 260820 use Stable; build 260319 is available on the Beta track (v1.2.104-beta1+) pending road-test sign-off."
+      noteTitle: "Kia Sportage NQ5",
+      note: "Firmware 260128 and 260820 run on Stable; firmware 260319 is supported on the Beta track while final road-test sign-off completes."
     },
     {
       id: "genesis",
-      name: "Genesis / Other S5W_L",
-      meta: "S5W_L 260128 / 260820",
+      shortName: "Genesis",
+      name: "Genesis GV60 / G80 (S5W_L)",
+      meta: "JW1 / RG3 · 260128 / 260820",
       theme: "genesis",
       warn: false,
-      noteTitle: "Other Hyundai / Kia / Genesis S5W_L Units",
-      note: "Check Settings → General → Version Info for S5W_L ending in 260128 or 260820. The installer runs a non-destructive preflight hash check first and exits untouched if unsupported."
+      noteTitle: "Genesis GV60 / G80 & Other S5W_L Units",
+      note: "Includes native Genesis Champagne Bronze UI theme and JW1 GV60 boot-logo support on Beta (v2.9.0-beta6+). Preflight verifies exact binary hashes first and exits untouched if unsupported."
     }
   ];
 
   var PACKAGES = [
     {
       id: "aio",
+      shortTitle: "All-in-One Bundle",
       title: "All-in-One Bundle (addioCable + IONIQ Tools)",
-      tag: "Default",
+      tag: "Recommended",
       sub: "Installs wireless CarPlay/Android Auto and the IONIQ Tools touchscreen app together.",
       repo: "addio",
       asset: "IONIQ-AIO-USB-Install.zip"
     },
     {
       id: "tools_only",
+      shortTitle: "IONIQ Tools Only",
       title: "IONIQ Tools Only",
       tag: "App standalone",
       sub: "Installs or updates only the on-screen IONIQ Tools app without modifying wireless projection.",
@@ -140,6 +176,7 @@
     },
     {
       id: "wireless_only",
+      shortTitle: "addioCable Only",
       title: "addioCable Only",
       tag: "Bridge standalone",
       sub: "Wireless CarPlay, Wireless Android Auto, and cluster/HUD turn-by-turn without the Home screen app.",
@@ -148,14 +185,16 @@
     },
     {
       id: "luce",
+      shortTitle: "Luce Ambient",
       title: "Luce Ambient Controller",
-      tag: "Optional",
-      sub: "Interior RGB ambient lighting add-on (coexists with IONIQ Tools).",
+      tag: "Optional add-on",
+      sub: "Multi-zone interior RGB ambient lighting add-on (coexists with IONIQ Tools).",
       repo: "luce",
       asset: "luce-USB-Install.zip"
     },
     {
       id: "collect",
+      shortTitle: "Collect Logs",
       title: "Collect Diagnostic Logs",
       tag: "Read-only",
       sub: "Exports redacted diagnostic logs to the USB stick in ~15 seconds without rebooting.",
@@ -164,15 +203,19 @@
     },
     {
       id: "uninstall",
+      shortTitle: "Factory Uninstall",
       title: "Factory Uninstall",
       tag: "Rollback",
-      sub: "Removes addioCable and IONIQ Tools and reboots back to stock firmware.",
+      sub: "Removes addioCable and IONIQ Tools and reboots cleanly back to stock firmware.",
       repo: "addio",
       asset: "IONIQ-AIO-USB-Uninstall.zip"
     }
   ];
 
   var state = {
+    theme: "hyundai",
+    activeScreen: "wireless",
+    manualScreenChosen: false,
     selectedCar: CARS[0],
     selectedPkg: PACKAGES[0],
     channel: "stable",
@@ -187,18 +230,61 @@
     }
   };
 
+  function resolveScreenSrc(key) {
+    var spec = SCREENS[key] || SCREENS.wireless;
+    return state.theme === "day" ? (spec.daySrc || spec.nightSrc) : spec.nightSrc;
+  }
+
+  function showScreen(key, markManual) {
+    var spec = SCREENS[key];
+    if (!spec) return;
+    state.activeScreen = key;
+    if (markManual) state.manualScreenChosen = true;
+
+    var tabs = document.querySelectorAll(".hu-tab");
+    for (var i = 0; i < tabs.length; i++) {
+      var match = tabs[i].getAttribute("data-screen") === key;
+      tabs[i].classList.toggle("active", match);
+    }
+
+    var img = document.getElementById("hu-preview-img");
+    var nextSrc = resolveScreenSrc(key);
+    if (img.getAttribute("data-cur-src") !== nextSrc) {
+      img.classList.add("fading");
+      img.onerror = function () {
+        if (spec.fallbackSrc && img.getAttribute("data-cur-src") !== spec.fallbackSrc) {
+          img.setAttribute("data-cur-src", spec.fallbackSrc);
+          img.src = spec.fallbackSrc;
+        }
+        img.classList.remove("fading");
+      };
+      img.onload = function () {
+        img.classList.remove("fading");
+      };
+      img.setAttribute("data-cur-src", nextSrc);
+      img.src = nextSrc;
+    }
+
+    document.getElementById("hu-caption-tag").textContent = spec.tag;
+    document.getElementById("hu-caption-text").textContent = spec.text;
+  }
+
   function setTheme(theme) {
+    state.theme = theme;
     document.documentElement.setAttribute("data-theme", theme);
     var btns = document.querySelectorAll("[data-set-theme]");
     for (var i = 0; i < btns.length; i++) {
       btns[i].classList.toggle("active", btns[i].getAttribute("data-set-theme") === theme);
     }
-    try { localStorage.setItem("lp_usm_theme", theme); } catch (e) {}
+    showScreen(state.activeScreen, false);
+    try { localStorage.setItem("lp_monograph_theme", theme); } catch (e) {}
   }
 
   try {
-    var saved = localStorage.getItem("lp_usm_theme");
-    if (saved) setTheme(saved);
+    var saved = localStorage.getItem("lp_monograph_theme");
+    if (saved && /^(hyundai|kia|genesis|day)$/.test(saved)) {
+      setTheme(saved);
+    }
   } catch (e) {}
 
   document.addEventListener("click", function (ev) {
@@ -209,13 +295,7 @@
     }
     var sb = ev.target.closest("[data-screen]");
     if (sb) {
-      var spec = SCREENS[sb.getAttribute("data-screen")];
-      if (!spec) return;
-      var tabs = document.querySelectorAll(".hu-tab");
-      for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("active", tabs[i] === sb);
-      document.getElementById("hu-preview-img").src = spec.src;
-      document.getElementById("hu-caption-tag").textContent = spec.tag;
-      document.getElementById("hu-caption-text").textContent = spec.text;
+      showScreen(sb.getAttribute("data-screen"), true);
     }
   });
 
@@ -242,7 +322,48 @@
     };
   }
 
+  function selectCar(car) {
+    state.selectedCar = car;
+    if (car.id === "sportage" || car.id === "genesis") {
+      state.channel = "beta";
+    }
+    if (state.theme !== "day") {
+      setTheme(car.theme);
+    }
+    var ci = document.getElementById("f-car");
+    if (ci && (!ci.value || ci.getAttribute("data-autofilled") === "1")) {
+      ci.value = car.name;
+      ci.setAttribute("data-autofilled", "1");
+    }
+    renderWizard();
+  }
+
+  var carInputEl = document.getElementById("f-car");
+  if (carInputEl) {
+    carInputEl.addEventListener("input", function () {
+      carInputEl.setAttribute("data-autofilled", "0");
+    });
+  }
+
+  function renderHeroCarPills() {
+    var strip = document.getElementById("hero-car-pills");
+    if (!strip) return;
+    strip.innerHTML = "";
+    CARS.forEach(function (car) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "car-pill" + (state.selectedCar.id === car.id ? " active" : "");
+      btn.textContent = car.shortName;
+      btn.addEventListener("click", function () {
+        selectCar(car);
+      });
+      strip.appendChild(btn);
+    });
+  }
+
   function renderWizard() {
+    renderHeroCarPills();
+
     var rail = document.getElementById("car-rail");
     rail.innerHTML = "";
     CARS.forEach(function (car) {
@@ -258,12 +379,7 @@
       b.appendChild(t);
       b.appendChild(s);
       b.addEventListener("click", function () {
-        state.selectedCar = car;
-        if (car.id === "sportage") state.channel = "beta";
-        setTheme(car.theme);
-        var ci = document.getElementById("f-car");
-        if (ci && !ci.value) ci.value = car.name;
-        renderWizard();
+        selectCar(car);
       });
       rail.appendChild(b);
     });
@@ -334,6 +450,29 @@
       state.selectedCar.name + " · " + dl.tag + (dl.isBeta ? " (pre-release)" : " (stable)");
     document.getElementById("dl-primary-btn").href = dl.url;
     document.getElementById("dl-btn-label").textContent = "Download " + state.selectedPkg.asset;
+
+    // Sync Persistent Bottom USB Quick-Flash Dock
+    document.getElementById("dock-car-name").textContent = state.selectedCar.name;
+    document.getElementById("dock-car-meta").textContent = state.selectedCar.meta;
+    document.getElementById("dock-pkg-name").textContent = state.selectedPkg.shortTitle;
+    document.getElementById("dock-ch-stable").textContent = "Stable " + state.releases[state.selectedPkg.repo].stableTag;
+    var bTag = state.releases[state.selectedPkg.repo].betaTag;
+    var dockBetaBtn = document.getElementById("dock-ch-beta");
+    if (bTag) {
+      dockBetaBtn.style.display = "";
+      dockBetaBtn.textContent = "Beta " + bTag;
+    } else {
+      dockBetaBtn.style.display = "none";
+    }
+    document.getElementById("dock-dl-btn").href = dl.url;
+    document.getElementById("dock-dl-label").textContent = "Download " + (state.selectedPkg.id === "aio" ? "USB Zip" : state.selectedPkg.shortTitle);
+
+    var liveVer = document.getElementById("hu-live-ver");
+    if (liveVer) {
+      liveVer.textContent =
+        "IONIQ CONTROL " + (state.releases.tools.betaTag || state.releases.tools.stableTag) +
+        " · ADDIOCABLE " + state.releases.addio.stableTag;
+    }
   }
 
   var chBtns = document.querySelectorAll("[data-channel]");
@@ -343,6 +482,8 @@
       renderWizard();
     });
   }
+
+  showScreen("wireless", false);
   renderWizard();
 
   function mapAssets(rel) {
@@ -356,7 +497,7 @@
   }
 
   function fetchReleases(key, slug) {
-    fetch("https://api.github.com/repos/" + slug + "/releases?per_page=6")
+    fetch("https://api.github.com/repos/" + slug + "/releases?per_page=8")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (list) {
         if (!Array.isArray(list)) return;
@@ -376,6 +517,7 @@
         }
         var elAddio = document.getElementById("ver-addio-stable");
         var elTools = document.getElementById("ver-tools");
+        var elLuce = document.getElementById("ver-luce");
         if (elAddio) {
           elAddio.textContent = state.releases.addio.stableTag +
             (state.releases.addio.betaTag ? " / " + state.releases.addio.betaTag : "");
@@ -383,6 +525,10 @@
         if (elTools) {
           elTools.textContent = state.releases.tools.stableTag +
             (state.releases.tools.betaTag ? " / " + state.releases.tools.betaTag : "");
+        }
+        if (elLuce) {
+          elLuce.textContent = state.releases.luce.stableTag +
+            (state.releases.luce.betaTag ? " / " + state.releases.luce.betaTag : "");
         }
         renderWizard();
       })
@@ -413,9 +559,9 @@
         .concat(Array.isArray(res[1]) ? res[1].map(function (x) { x._p = "addioCable"; return x; }) : [])
         .filter(function (x) { return x && !x.pull_request && x.title; });
       list.sort(function (a, b) { return new Date(b.updated_at) - new Date(a.updated_at); });
-      list = list.slice(0, 7);
+      list = list.slice(0, 8);
       if (!list.length) {
-        feed.innerHTML = '<div style="font-size:0.82rem;color:var(--muted)">No recent tickets loaded.</div>';
+        feed.innerHTML = '<div class="tracker-empty">No recent tickets loaded.</div>';
         return;
       }
       feed.innerHTML = "";
@@ -448,17 +594,31 @@
   }
   loadTickets();
 
-  function scrubText(raw) {
-    if (!raw) return "";
-    return String(raw)
-      .replace(/((?:wpa_passphrase|passphrase|ap_psk|psk)\s*[=:]\s*)([^\r\n]+)/gi, "$1[REDACTED]")
+  function scrubTextWithStats(raw) {
+    if (!raw) return { text: "", psks: 0, vins: 0, macs: 0 };
+    var psks = 0, vins = 0, macs = 0;
+    var text = String(raw)
+      .replace(/((?:wpa_passphrase|passphrase|ap_psk|psk)\s*[=:]\s*)([^\r\n]+)/gi, function (_, k) {
+        psks++;
+        return k + "[REDACTED]";
+      })
       .replace(/\b[A-HJ-NPR-Z0-9]{17}\b/g, function (tok) {
-        return /^(KMH|KN|TMA|KNA|KM8|5NM|5XY|MAL)/i.test(tok) ? "[VIN-REDACTED]" : tok;
+        if (/^(KMH|KN|TMA|KNA|KM8|5NM|5XY|MAL)/i.test(tok)) {
+          vins++;
+          return "[VIN-REDACTED]";
+        }
+        return tok;
       })
       .replace(/\b([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\b/g, function (mac) {
+        macs++;
         var p = mac.split(":");
         return p[0] + ":" + p[1] + ":XX:XX:XX:" + p[5];
       });
+    return { text: text, psks: psks, vins: vins, macs: macs };
+  }
+
+  function scrubText(raw) {
+    return scrubTextWithStats(raw).text;
   }
 
   function detectFromLog(text, fname) {
@@ -467,7 +627,7 @@
     if (fw) out.fw = fw[0];
 
     var aVer = text.match(/addioCable[:= ]+(v[0-9]+\.[0-9]+\.[0-9A-Za-z.-]+)/i);
-    var tVer = text.match(/(?:IONIQ Tools|ioniqApp|app_version)[:= "]+(v?[0-9]+\.[0-9]+\.[0-9A-Za-z.-]+)/i);
+    var tVer = text.match(/(?:IONIQ Tools|IONIQ Control|ioniqApp|app_version)[:= "]+(v?[0-9]+\.[0-9]+\.[0-9A-Za-z.-]+)/i);
     var vs = [];
     if (tVer) vs.push("IONIQ Tools " + tVer[1]);
     if (aVer) vs.push("addioCable " + aVer[1]);
@@ -477,17 +637,22 @@
     else if (/NE_E|IONIQ\s*5/i.test(text)) out.car = "Hyundai IONIQ 5";
     else if (/AX_E|Inster|Casper/i.test(text)) out.car = "Hyundai Inster";
     else if (/OS_E|Kona/i.test(text)) out.car = "Hyundai Kona Electric";
-    else if (/CV_E|EV6/i.test(text)) out.car = "Kia EV6";
+    else if (/CV_E|\bEV6\b/i.test(text)) out.car = "Kia EV6";
     else if (/NQ5|Sportage/i.test(text)) out.car = "Kia Sportage NQ5";
     else if (/NX4|Tucson/i.test(text)) out.car = "Hyundai Tucson NX4";
     else if (/CN7|Elantra|i30/i.test(text)) out.car = "Hyundai Elantra / i30 Sedan";
+    else if (/JW1|RG3|Genesis|GV60/i.test(text)) out.car = "Genesis GV60 / G80";
 
     if (/addioCable|USB-WIFI/i.test(fname) && !/ioniqApp/i.test(fname)) {
       document.getElementById("f-project").value = "addioCable-HyundaiCarplay";
     } else if (/ioniqApp/i.test(fname)) {
       document.getElementById("f-project").value = "ioniqApp";
     }
-    if (out.car && !document.getElementById("f-car").value) document.getElementById("f-car").value = out.car;
+    var fCar = document.getElementById("f-car");
+    if (out.car && (!fCar.value || fCar.getAttribute("data-autofilled") === "1")) {
+      fCar.value = out.car;
+      fCar.setAttribute("data-autofilled", "1");
+    }
     if (out.fw) document.getElementById("f-fw").value = out.fw;
     if (out.ver && !document.getElementById("f-phone").value) document.getElementById("f-phone").value = out.ver;
     return out;
@@ -514,17 +679,28 @@
     }
     var r = new FileReader();
     r.onload = function () {
-      var clean = scrubText(String(r.result || ""));
+      var res = scrubTextWithStats(String(r.result || ""));
       state.attachedLogName = f.name;
-      state.attachedLogText = clean;
-      var det = detectFromLog(clean, f.name);
+      state.attachedLogText = res.text;
+      var det = detectFromLog(res.text, f.name);
       dz.classList.add("loaded");
       document.getElementById("dropzone-title").textContent =
-        f.name + " (" + Math.max(1, Math.round(clean.length / 1024)) + " KB attached)";
+        f.name + " (" + Math.max(1, Math.round(res.text.length / 1024)) + " KB ready)";
       var bits = [det.car, det.fw, det.ver].filter(Boolean);
       document.getElementById("dropzone-sub").textContent = bits.length
-        ? "Detected: " + bits.join(" · ")
-        : "Redaction verified.";
+        ? "Auto-detected: " + bits.join(" · ")
+        : "Log attached and verified.";
+
+      var xray = document.getElementById("redaction-xray");
+      var xsum = document.getElementById("redaction-summary");
+      if (xray && xsum) {
+        xray.hidden = false;
+        xsum.textContent =
+          "Scrubbed in browser before upload: " +
+          res.vins + " VIN" + (res.vins === 1 ? "" : "s") + " · " +
+          res.psks + " Wi-Fi key" + (res.psks === 1 ? "" : "s") + " · " +
+          res.macs + " MAC address" + (res.macs === 1 ? "" : "es") + " masked";
+      }
     };
     r.readAsText(f);
   }
@@ -549,9 +725,9 @@
       for (var j = 0; j < mTabs.length; j++) mTabs[j].classList.toggle("active", mTabs[j] === this);
       var feat = state.intakeKind === "feature";
       document.getElementById("log-drop-section").style.display = feat ? "none" : "block";
-      document.getElementById("lbl-title").textContent = feat ? "Feature summary" : "Summary";
-      document.getElementById("lbl-details").textContent = feat ? "Proposed behavior" : "Details & Steps to Reproduce";
-      document.getElementById("btn-submit-label").textContent = feat ? "Submit Request" : "Submit Report";
+      document.getElementById("lbl-title").textContent = feat ? "Feature summary" : "One-line Summary";
+      document.getElementById("lbl-details").textContent = feat ? "Proposed behavior & use case" : "What happened & steps to reproduce";
+      document.getElementById("btn-submit-label").textContent = feat ? "Submit Feature Request" : "Submit Report Directly";
     });
   }
 

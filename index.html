@@ -3,163 +3,277 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IONIQ Tools &amp; addioCable — Gen5W_L Infotainment Software</title>
-  <meta name="description" content="Open-source Wireless CarPlay, Wireless Android Auto, EV telemetry, and vehicle controls for Hyundai, Kia, and Genesis Linux Gen5W_L head units.">
+  <title>LocalPaperAI — Night-Drive Monograph for Hyundai, Kia &amp; Genesis Gen5W_L</title>
+  <meta name="description" content="Open-source Wireless CarPlay, Wireless Android Auto, 800V battery preconditioning, split-screen EV telemetry, and ambient lighting for Hyundai, Kia, and Genesis Linux Gen5W_L head units.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a href="#" class="site-id">
-        <span class="site-name">IONIQ Tools &amp; addioCable</span>
-        <span class="site-platform mono">Gen5W_L</span>
+      <a href="#" class="brand-mark">
+        <span class="brand-name">LocalPaperAI</span>
+        <span class="brand-sub mono">S5W_L</span>
       </a>
 
-      <nav class="topnav" aria-label="Sections">
-        <a href="#preview" class="active">Interface</a>
-        <a href="#download">USB Packages</a>
-        <a href="#support">Bug Reports &amp; Requests</a>
-        <a href="#donate">Funding</a>
-        <a href="#faq">Notes</a>
-      </nav>
-
-      <div class="theme-select-wrap" aria-label="OEM palette">
-        <span>Palette:</span>
-        <button type="button" class="theme-btn active" data-set-theme="hyundai">Hyundai</button>
-        <button type="button" class="theme-btn" data-set-theme="kia">Kia</button>
-        <button type="button" class="theme-btn" data-set-theme="genesis">Genesis</button>
-        <button type="button" class="theme-btn" data-set-theme="day">Day</button>
+      <div class="illumination-bar" role="group" aria-label="Cabin illumination">
+        <button type="button" class="illum-btn active" data-set-theme="hyundai">
+          <span class="illum-dot"></span>Hyundai<span class="illum-sub"> Ice</span>
+        </button>
+        <button type="button" class="illum-btn" data-set-theme="kia">
+          <span class="illum-dot"></span>Kia<span class="illum-sub"> Ultraviolet</span>
+        </button>
+        <button type="button" class="illum-btn" data-set-theme="genesis">
+          <span class="illum-dot"></span>Genesis<span class="illum-sub"> Bronze</span>
+        </button>
+        <button type="button" class="illum-btn" data-set-theme="day">
+          <span class="illum-dot"></span>Day
+        </button>
       </div>
+
+      <nav class="topnav" aria-label="Primary">
+        <a href="#suite">Suite</a>
+        <a href="#download">USB Studio</a>
+        <a href="#atlas">Atlas &amp; VM</a>
+        <a href="#support">Concierge Desk</a>
+        <a href="#donate">Research Pledge</a>
+      </nav>
     </div>
   </header>
 
   <main>
-    <section class="intro" id="preview">
+    <!-- Fold 1: Night-Drive Editorial Monograph Hero -->
+    <section class="hero" id="preview">
       <div class="wrap">
-        <div class="intro-top">
-          <div>
-            <h1>Wireless CarPlay, Android Auto, and native vehicle controls for Hyundai, Kia, and Genesis Gen5W_L screens.</h1>
-            <p class="intro-copy">
-              Installs from a regular FAT32/exFAT USB stick in 20 seconds without modifying factory partitions.
-              Unplug the stick after the reboot; an uninstall stick returns the head unit to stock at any time.
+        <div class="hero-header">
+          <div class="overline mono">
+            <span>OPEN-SOURCE COCKPIT SUITE</span>
+            <span class="sep">·</span>
+            <span>BUILDS 260128 · 260820 · 260319 BETA</span>
+            <span class="sep">·</span>
+            <span>GPL-3.0</span>
+          </div>
+
+          <h1>The cockpit software your<br>Gen5W was <em>meant</em> to run.</h1>
+
+          <p class="hero-lead">
+            Wireless CarPlay &amp; Android Auto with cluster and AR-HUD directions, 800V fast-charger preconditioning,
+            split-screen EV telemetry, and multi-zone ambient lighting. Installs from a regular USB stick in 20 seconds
+            with zero factory partitions modified.
+          </p>
+
+          <!-- Immediate Vehicle Quick-Picker Pill Strip -->
+          <div class="quick-car-strip" aria-label="Choose your vehicle">
+            <span class="quick-car-label mono">Choose your car →</span>
+            <div class="quick-car-pills" id="hero-car-pills"></div>
+          </div>
+        </div>
+
+        <!-- Frameless 1920x720 (8:3) Panoramic Head-Unit Glass with 100% Real Captures -->
+        <div class="cockpit-stage">
+          <div class="hu-bezel">
+            <div class="hu-specular-top" aria-hidden="true"></div>
+            <div class="hu-glass">
+              <img
+                id="hu-preview-img"
+                src="assets/screens/tab-wireless.png"
+                width="1920"
+                height="720"
+                alt="Real 1920x720 Gen5W_L head-unit screen capture"
+              >
+            </div>
+            <div class="hu-chin">
+              <span class="hu-chin-mark mono">GEN5W_L · 1920×720 NATIVE CAPTURE</span>
+              <span class="hu-chin-luce mono" id="hu-live-ver">IONIQ CONTROL v2.9.0 · ADDIOCABLE v1.2.104</span>
+            </div>
+            <div class="luce-horizon" aria-hidden="true"></div>
+          </div>
+
+          <!-- Numbered Monograph Screen Chapters -->
+          <div class="screen-chapters" role="tablist" aria-label="Head-unit screens">
+            <button type="button" class="chapter-tab hu-tab active" data-screen="wireless">
+              <span class="ch-num mono">01</span>
+              <span class="ch-lbl">Wireless &amp; SSH</span>
+            </button>
+            <button type="button" class="chapter-tab hu-tab" data-screen="split">
+              <span class="ch-num mono">02</span>
+              <span class="ch-lbl">Split-Screen EV</span>
+            </button>
+            <button type="button" class="chapter-tab hu-tab" data-screen="vehicle">
+              <span class="ch-num mono">03</span>
+              <span class="ch-lbl">800V &amp; Controls</span>
+            </button>
+            <button type="button" class="chapter-tab hu-tab" data-screen="climate">
+              <span class="ch-num mono">04</span>
+              <span class="ch-lbl">Cold-Start Climate</span>
+            </button>
+            <button type="button" class="chapter-tab hu-tab" data-screen="home">
+              <span class="ch-num mono">05</span>
+              <span class="ch-lbl">Home Grid</span>
+            </button>
+            <button type="button" class="chapter-tab hu-tab" data-screen="tools">
+              <span class="ch-num mono">06</span>
+              <span class="ch-lbl">Tools &amp; Logs</span>
+            </button>
+            <button type="button" class="chapter-tab hu-tab" data-screen="settings">
+              <span class="ch-num mono">07</span>
+              <span class="ch-lbl">Settings &amp; Themes</span>
+            </button>
+          </div>
+
+          <div class="screen-caption-bar">
+            <div class="caption-copy">
+              <strong id="hu-caption-tag">CarPlay &amp; SSH</strong>
+              <span id="hu-caption-text">Live 5 GHz wireless projection toggle, Android Auto DPI scale, safety-disclaimer skip, and on-car SSH status.</span>
+            </div>
+            <a href="#download" class="caption-cta mono">Configure USB package ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Part Architectural Monograph: Suite & Open Hardware Tooling -->
+    <section class="section" id="suite">
+      <div class="wrap">
+        <div class="sec-intro">
+          <div class="sec-eyebrow mono">01 — ARCHITECTURE</div>
+          <div class="sec-title-row">
+            <h2>Four native modules, engineered for <em>zero</em> flash wear.</h2>
+            <p>
+              Everything runs in RAM and <code>/rw_data</code> user space via clean Linux bind-mounts.
+              Install the All-in-One bundle or deploy individual modules independently.
             </p>
           </div>
-
-          <div class="release-ledger mono" aria-label="Current release versions">
-            <div class="ledger-row">
-              <span class="ledger-key">addioCable (stable)</span>
-              <span class="ledger-val" id="ver-addio-stable">v1.2.103</span>
-            </div>
-            <div class="ledger-row">
-              <span class="ledger-key">IONIQ Tools (stable / beta)</span>
-              <span class="ledger-val" id="ver-tools">v2.8.66 / v2.9.0-beta1</span>
-            </div>
-            <div class="ledger-row">
-              <span class="ledger-key">Supported builds</span>
-              <span class="ledger-val">260128 · 260820 · 260319 (beta)</span>
-            </div>
-          </div>
         </div>
 
-        <div class="intro-actions">
-          <a href="#download" class="btn btn-primary">Download USB Package</a>
-          <a href="#support" class="btn">Report a Bug or Feature Request</a>
-          <a href="#donate" class="btn">Support on Ko-fi</a>
-        </div>
-
-        <!-- Unframed architectural 1920x720 Head-Unit Viewport -->
-        <div class="viewport-box">
-          <div class="viewport-tabs" role="tablist">
-            <button type="button" class="vp-tab hu-tab active" data-screen="wireless">CarPlay &amp; SSH</button>
-            <button type="button" class="vp-tab hu-tab" data-screen="climate">Climate</button>
-            <button type="button" class="vp-tab hu-tab" data-screen="vehicle">Vehicle &amp; Controls</button>
-            <button type="button" class="vp-tab hu-tab" data-screen="split">Split-Screen EV</button>
-            <button type="button" class="vp-tab hu-tab" data-screen="home">Home Screen</button>
-            <button type="button" class="vp-tab hu-tab" data-screen="settings">Settings</button>
-          </div>
-          <div class="viewport-screen">
-            <img id="hu-preview-img" src="assets/screens/tab-wireless.png" alt="1920x720 Gen5W_L interface capture">
-          </div>
-          <div class="viewport-foot">
-            <div>
-              <strong id="hu-caption-tag">CarPlay &amp; SSH (v2.9.0 USM)</strong>
-              <span id="hu-caption-text" style="margin-left:8px">Live wireless projection toggle, 5 GHz radio controls, and dual-display preview.</span>
+        <div class="monograph-rows">
+          <article class="mono-row" data-preview-screen="wireless">
+            <div class="mono-idx mono">01 / BRIDGE</div>
+            <div class="mono-main">
+              <div class="mono-head">
+                <h3>addioCable</h3>
+                <a href="https://github.com/LocalPaperAI/addioCable-HyundaiCarplay" target="_blank" rel="noopener" class="repo-pill mono">GitHub ↗</a>
+              </div>
+              <p>
+                Turns the head unit's internal 5 GHz Broadcom radio and Bluetooth (or a TP-Link USB Wi-Fi adapter on
+                Wi-Fi-less Kia EV6 trims) into a native wireless CarPlay and wireless Android Auto receiver.
+              </p>
             </div>
-            <span class="mono">1920×720 · Qt 5.4</span>
-          </div>
+            <ul class="mono-specs">
+              <li>Instrument cluster &amp; windscreen AR-HUD turn-by-turn manoeuvres (Apple Maps &amp; Google Maps)</li>
+              <li>Cluster Now Playing track metadata and album art proxy over wireless CarPlay</li>
+              <li>Exact-frame AirPlay ALSA timeline &amp; delay smoothing (zero buffer drift, zero sample jumps)</li>
+              <li>40 MHz 5 GHz AP auto-named per vehicle (<code>IONIQ6-CarPlay</code>, <code>EV6-CarPlay</code>, <code>Inster-CarPlay</code>)</li>
+            </ul>
+          </article>
+
+          <article class="mono-row" data-preview-screen="vehicle">
+            <div class="mono-idx mono">02 / COCKPIT</div>
+            <div class="mono-main">
+              <div class="mono-head">
+                <h3>IONIQ Tools</h3>
+                <a href="https://github.com/LocalPaperAI/ioniqApp" target="_blank" rel="noopener" class="repo-pill mono">GitHub ↗</a>
+              </div>
+              <p>
+                Native Qt 5.4 touchscreen application mounted onto the factory Home grid with 9 languages and automatic
+                Hyundai, Kia, and Genesis OEM Day/Night palettes.
+              </p>
+            </div>
+            <ul class="mono-specs">
+              <li>Manual 1-tap &amp; automatic Google/Apple Maps DC fast-charger battery preconditioning</li>
+              <li>Cold-ignition heated/ventilated seats &amp; steering wheel + Bluelink remote climate seat heat</li>
+              <li>Live <code>1280+640</code> Split-Screen EV drawer: traction kW, cell &amp; ambient °C, 12V SoC, 30 km history</li>
+              <li>Startup safety-disclaimer auto-confirm, Fast Boot, ISLA speed-chime mute &amp; <code>★</code> button remap</li>
+            </ul>
+          </article>
+
+          <article class="mono-row" data-preview-screen="home">
+            <div class="mono-idx mono">03 / AMBIENT</div>
+            <div class="mono-main">
+              <div class="mono-head">
+                <h3>Luce</h3>
+                <a href="https://github.com/LocalPaperAI/luce" target="_blank" rel="noopener" class="repo-pill mono">GitHub ↗</a>
+              </div>
+              <p>
+                Multi-zone interior RGB ambient lighting controller that coexists seamlessly alongside IONIQ Tools on
+                supported dual-zone and single-zone vehicles.
+              </p>
+            </div>
+            <ul class="mono-specs">
+              <li>Automatic color transitions tied to Drive Mode (<code>Eco</code>, <code>Normal</code>, <code>Sport</code>, <code>Snow</code>) and speed</li>
+              <li>Independent upper dashboard and lower footwell RGB zones beyond the 64 stock presets</li>
+              <li>Optional low-overhead ALSA audio-reactive lighting modes</li>
+              <li>Standalone USB install and factory uninstall packages</li>
+            </ul>
+          </article>
+
+          <article class="mono-row atlas-row" id="atlas" data-preview-screen="settings">
+            <div class="mono-idx mono">04 / RESEARCH</div>
+            <div class="mono-main">
+              <div class="mono-head">
+                <h3>Gen5W Atlas &amp; VM Bench</h3>
+                <div class="repo-pill-group">
+                  <a href="https://github.com/LocalPaperAI/gen5w-atlas" target="_blank" rel="noopener" class="repo-pill mono">gen5w-atlas ↗</a>
+                  <a href="https://github.com/LocalPaperAI/gen5w-vm-bench" target="_blank" rel="noopener" class="repo-pill mono">gen5w-vm-bench ↗</a>
+                </div>
+              </div>
+              <p>
+                Public hardware documentation and our reproducible <code>x86_64</code> KVM/QEMU virtual head-unit bench,
+                so every release is verified against the real <code>1920×720</code> HMI before touching a vehicle.
+              </p>
+            </div>
+            <ul class="mono-specs">
+              <li><strong>Gen5W Atlas:</strong> S5W_L binary architecture, Micom UART/CAN frames, D-Bus IPC, Smack labels &amp; QML trees</li>
+              <li><strong>Gen5W VM Bench:</strong> Headless/VNC virtual Gen5W_L head unit with simulated CAN, Micom, Wi-Fi &amp; USB events</li>
+              <li>10-vehicle automated matrix validating IONIQ 6/5, EV6, Inster, Kona, Tucson, Elantra, Sportage &amp; Genesis</li>
+              <li>Open reference for researchers building safe, non-destructive S5W_L user-space mods</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <h2>Components</h2>
-            <p>The All-in-One USB package installs wireless projection and the touchscreen app together, or each module can be installed on its own.</p>
-          </div>
-        </div>
-
-        <div class="spec-matrix">
-          <div class="spec-col">
-            <div class="spec-head">
-              <h3>addioCable</h3>
-              <span class="spec-tag mono">Wireless Bridge</span>
-            </div>
-            <p class="spec-desc">Drives the head unit's built-in 5 GHz Wi-Fi and Bluetooth (or a USB Wi-Fi adapter on non-Wi-Fi EV6 trims) for wireless projection.</p>
-            <ul class="spec-points">
-              <li>Wireless Apple CarPlay and Wireless Android Auto</li>
-              <li>Cluster and windscreen HUD turn-by-turn directions</li>
-              <li>Cluster Now Playing track metadata and artwork</li>
-              <li>Exact-frame AirPlay audio timeline (zero buffer drift)</li>
-            </ul>
-          </div>
-
-          <div class="spec-col">
-            <div class="spec-head">
-              <h3>IONIQ Tools</h3>
-              <span class="spec-tag mono">On-Screen App</span>
-            </div>
-            <p class="spec-desc">Native touchscreen app added to the factory Home grid with 9 languages and automatic Hyundai, Kia, and Genesis themes.</p>
-            <ul class="spec-points">
-              <li>Manual and automatic DC fast-charger battery preconditioning</li>
-              <li>Cold-start heated seats &amp; steering wheel + Bluelink seat heat</li>
-              <li>Startup disclaimer auto-confirm, Fast Boot &amp; ISLA chime mute</li>
-              <li>Split-screen EV power, temperatures, 12V SoC &amp; charger telemetry</li>
-            </ul>
-          </div>
-
-          <div class="spec-col">
-            <div class="spec-head">
-              <h3>Luce</h3>
-              <span class="spec-tag mono">Optional Add-On</span>
-            </div>
-            <p class="spec-desc">Multi-zone interior RGB ambient lighting controller that stacks alongside IONIQ Tools on the Home screen.</p>
-            <ul class="spec-points">
-              <li>Drive-mode and vehicle-speed color transitions</li>
-              <li>Dual-zone and single-zone OEM ambient light support</li>
-              <li>Optional ALSA audio-reactive ambient modes</li>
-              <li>Independent USB install and uninstall packages</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3-Column USM USB Package Selector -->
+    <!-- Concierge 3-Column USB Studio -->
     <section class="section" id="download">
       <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <h2>USB Packages</h2>
-            <p>Select your vehicle and package. No command line or GitHub account is needed.</p>
+        <div class="sec-intro">
+          <div class="sec-eyebrow mono">02 — USB STUDIO</div>
+          <div class="sec-title-row">
+            <h2>Build your <em>20-second</em> USB installer.</h2>
+            <p>
+              Pick your vehicle and package below. Live release assets are resolved directly from GitHub —
+              no terminal, compiler, or GitHub account required.
+            </p>
+          </div>
+        </div>
+
+        <div class="studio-ledger mono" aria-label="Live release ledger">
+          <div class="sledger-item">
+            <span class="sledger-k">addioCable</span>
+            <span class="sledger-v" id="ver-addio-stable">v1.2.104 / v1.2.105-beta6</span>
+          </div>
+          <div class="sledger-item">
+            <span class="sledger-k">IONIQ Tools</span>
+            <span class="sledger-v" id="ver-tools">v2.8.66 / v2.9.0-beta6</span>
+          </div>
+          <div class="sledger-item">
+            <span class="sledger-k">Luce</span>
+            <span class="sledger-v" id="ver-luce">v0.4.0</span>
+          </div>
+          <div class="sledger-item">
+            <span class="sledger-k">Partition safety</span>
+            <span class="sledger-v ok-text">Read-only rootfs untouched</span>
           </div>
         </div>
 
         <div class="usm-grid">
           <div class="usm-pane">
             <div class="pane-hdr">
-              <span>01 · Vehicle</span>
+              <span>01 · VEHICLE PROFILE</span>
               <span class="mono">S5W_L</span>
             </div>
             <div class="car-list" id="car-rail"></div>
@@ -167,12 +281,15 @@
 
           <div class="usm-pane">
             <div class="pane-hdr">
-              <span>02 · Package</span>
+              <span>02 · USB PACKAGE</span>
               <span class="mono" id="channel-label">Stable</span>
             </div>
             <div class="pkg-list" id="pkg-rows"></div>
             <div class="channel-strip">
-              <span style="font-size:0.79rem;color:var(--muted)">Release track</span>
+              <div>
+                <div class="channel-strip-title">Release Track</div>
+                <div class="channel-strip-sub">Stable moves conservatively; Beta carries new UI &amp; vehicle support</div>
+              </div>
               <div class="channel-toggle" role="group" aria-label="Release track">
                 <button type="button" class="ch-btn active" data-channel="stable">Stable</button>
                 <button type="button" class="ch-btn" data-channel="beta">Beta</button>
@@ -182,8 +299,8 @@
 
           <div class="usm-pane">
             <div class="pane-hdr">
-              <span>03 · Download &amp; Install</span>
-              <span class="mono" id="dl-version-badge">v1.2.103</span>
+              <span>03 · FLASH &amp; DEPLOY</span>
+              <span class="mono" id="dl-version-badge">v1.2.104</span>
             </div>
             <div class="dl-pane-body">
               <div class="compat-note" id="car-compat-note">
@@ -192,26 +309,27 @@
               </div>
 
               <div class="artifact-readout">
+                <div class="artifact-label mono">READY ARCHIVE</div>
                 <div class="artifact-name mono" id="dl-filename">IONIQ-AIO-USB-Install.zip</div>
                 <div class="artifact-meta" id="dl-filemeta"></div>
               </div>
 
-              <a id="dl-primary-btn" href="https://github.com/LocalPaperAI/addioCable-HyundaiCarplay/releases/latest/download/IONIQ-AIO-USB-Install.zip" class="btn btn-primary" style="width:100%">
-                <span id="dl-btn-label">Download USB Zip</span>
+              <a id="dl-primary-btn" href="https://github.com/LocalPaperAI/addioCable-HyundaiCarplay/releases/latest/download/IONIQ-AIO-USB-Install.zip" class="btn btn-primary btn-full">
+                <span id="dl-btn-label">Download IONIQ-AIO-USB-Install.zip</span>
               </a>
 
               <ol class="install-steps">
                 <li>
                   <span class="step-idx mono">01</span>
-                  <span><strong>Extract to USB root.</strong> Format a stick as FAT32 or exFAT and unzip so <code>payload.sh</code> sits in the top directory.</span>
+                  <span><strong>Unzip to USB root.</strong> Format any USB drive as FAT32 or exFAT and extract so <code>payload.sh</code> sits in the top folder.</span>
                 </li>
                 <li>
                   <span class="step-idx mono">02</span>
-                  <span><strong>Insert while parked.</strong> With the car ON and the screen booted, plug into the data USB port for ~20 seconds until the unit restarts.</span>
+                  <span><strong>Plug in while parked.</strong> With the car ON and the infotainment booted, insert into the front data USB port (~20s).</span>
                 </li>
                 <li>
                   <span class="step-idx mono">03</span>
-                  <span><strong>Remove &amp; pair.</strong> Unplug the stick during reboot and pair your phone over Bluetooth.</span>
+                  <span><strong>Unplug &amp; pair Bluetooth.</strong> Remove the stick when the unit reboots and pair your phone once over Bluetooth.</span>
                 </li>
               </ol>
             </div>
@@ -220,13 +338,17 @@
       </div>
     </section>
 
-    <!-- Zero-Account Bug Report & Feature Request Desk -->
+    <!-- Zero-Account Concierge Support Desk -->
     <section class="section" id="support">
       <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <h2>Bug Reports &amp; Feature Requests</h2>
-            <p>Submit directly from here without a GitHub account. Dropping your exported <code>bugreport.txt</code> fills in your car and firmware details automatically.</p>
+        <div class="sec-intro">
+          <div class="sec-eyebrow mono">03 — CONCIERGE DESK</div>
+          <div class="sec-title-row">
+            <h2>Report a bug or request a feature — <em>no account</em> needed.</h2>
+            <p>
+              Tickets go straight to our engineering tracker through our relay. Drop an exported
+              <code>bugreport.txt</code> to auto-detect your vehicle and scrub sensitive identifiers locally in your browser.
+            </p>
           </div>
         </div>
 
@@ -242,54 +364,61 @@
                 <input type="file" id="log-file-input" accept=".txt,.log" hidden>
                 <div class="file-attach-bar" id="log-dropzone" tabindex="0" role="button" aria-label="Attach diagnostic log">
                   <div>
-                    <div class="file-attach-title" id="dropzone-title">Attach bugreport.txt or INSTALL.log (optional)</div>
-                    <div class="file-attach-sub" id="dropzone-sub">Drop file or click to browse · Wi-Fi keys, VINs, and MAC addresses are stripped locally</div>
+                    <div class="file-attach-title" id="dropzone-title">Drop bugreport.txt or INSTALL.log here (optional)</div>
+                    <div class="file-attach-sub" id="dropzone-sub">Client-side privacy scrubber strips Wi-Fi keys, 17-char VINs, and MAC addresses before upload</div>
                   </div>
-                  <span class="mono" style="font-size:0.76rem;color:var(--accent)">Choose file</span>
+                  <span class="choose-pill mono">Attach log</span>
                 </div>
-                <div style="margin-top:6px;font-size:0.77rem;color:var(--muted)">
-                  To grab logs in the car: open <strong>IONIQ Tools → Tools &amp; Logs → Export Logs</strong> to a USB stick (takes ~15 seconds, no reboot).
+
+                <!-- Visible Client-Side Privacy Redaction X-Ray Ledger -->
+                <div class="redaction-xray mono" id="redaction-xray" hidden>
+                  <span class="xray-badge">LOCAL PRIVACY X-RAY</span>
+                  <span id="redaction-summary">0 VINs · 0 Wi-Fi keys · 0 MACs scrubbed locally</span>
+                </div>
+
+                <div class="log-hint">
+                  In the car: tap <strong>IONIQ Control → Tools &amp; Logs → Export All to USB</strong> (~15s), or re-insert your install USB stick after a drive.
                 </div>
               </div>
 
               <div class="row-2">
                 <div class="fld">
-                  <label for="f-project">Component</label>
+                  <label for="f-project">Module</label>
                   <select id="f-project" name="project">
-                    <option value="ioniqApp">IONIQ Tools (EV Dashboard, Climate, Buttons, HUD, UI)</option>
-                    <option value="addioCable-HyundaiCarplay">addioCable (Wireless CarPlay, Android Auto, Audio, Wi-Fi)</option>
-                    <option value="luce">Luce (Ambient Lighting)</option>
+                    <option value="ioniqApp">IONIQ Tools (EV Telemetry, Climate, Precond, Buttons, UI)</option>
+                    <option value="addioCable-HyundaiCarplay">addioCable (Wireless CarPlay, Android Auto, Audio, HUD, Wi-Fi)</option>
+                    <option value="luce">Luce (Interior RGB Ambient Lighting)</option>
                   </select>
                 </div>
                 <div class="fld">
                   <label for="f-car">Vehicle &amp; Model Year</label>
-                  <input type="text" id="f-car" name="car" placeholder="2023 Hyundai IONIQ 6 (EU)" required maxlength="120">
+                  <input type="text" id="f-car" name="car" placeholder="e.g. 2024 Hyundai IONIQ 6 AWD (EU)" required maxlength="120">
                 </div>
               </div>
 
               <div class="row-2">
                 <div class="fld">
-                  <label for="f-fw">Firmware Version</label>
-                  <input type="text" id="f-fw" name="firmware" placeholder="e.g. 260820 or 260128" maxlength="100">
+                  <label for="f-fw">Infotainment Firmware</label>
+                  <input type="text" id="f-fw" name="firmware" placeholder="e.g. CE_E.EUR.S5W_L...260820" maxlength="100">
                 </div>
                 <div class="fld">
-                  <label for="f-phone">Phone / Installed Package</label>
-                  <input type="text" id="f-phone" name="phone" placeholder="e.g. iPhone 16 iOS 27 · AIO v1.2.103" maxlength="120">
+                  <label for="f-phone">Phone &amp; Installed Version</label>
+                  <input type="text" id="f-phone" name="phone" placeholder="e.g. iPhone 16 Pro iOS 18.2 · AIO v1.2.105-beta6" maxlength="120">
                 </div>
               </div>
 
               <div class="fld">
-                <label for="f-title" id="lbl-title">Summary</label>
-                <input type="text" id="f-title" name="title" placeholder="Short description of the issue" required maxlength="140">
+                <label for="f-title" id="lbl-title">One-line Summary</label>
+                <input type="text" id="f-title" name="title" placeholder="Short summary of what happened" required maxlength="140">
               </div>
 
               <div class="fld">
-                <label for="f-details" id="lbl-details">Details &amp; Steps to Reproduce</label>
-                <textarea id="f-details" name="details" placeholder="What happened, what you expected, and how to reproduce it..." required maxlength="8000"></textarea>
+                <label for="f-details" id="lbl-details">What happened &amp; steps to reproduce</label>
+                <textarea id="f-details" name="details" placeholder="Describe what happened on screen, whether you were on wireless CarPlay or Android Auto, and how to reproduce it..." required maxlength="8000"></textarea>
               </div>
 
               <div class="fld">
-                <label for="f-name">Name or Handle (optional, shown on public ticket)</label>
+                <label for="f-name">Name or Discord/Reddit Handle (optional, shown on public issue)</label>
                 <input type="text" id="f-name" name="nickname" placeholder="Optional" maxlength="60">
               </div>
 
@@ -302,7 +431,7 @@
 
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary" id="btn-submit-direct">
-                  <span id="btn-submit-label">Submit Report</span>
+                  <span id="btn-submit-label">Submit Report Directly</span>
                 </button>
                 <button type="button" class="text-btn" id="btn-open-github">
                   Or open with your GitHub account →
@@ -313,12 +442,12 @@
 
           <div class="desk-right">
             <div class="pane-hdr">
-              <span>Recent Tickets</span>
-              <span class="mono">Public Log</span>
+              <span>LIVE PUBLIC TRACKER</span>
+              <span class="mono">GITHUB</span>
             </div>
             <div class="tracker-pane">
               <div class="tracker-list" id="live-issues-feed">
-                <div style="font-size:0.82rem;color:var(--muted)">Loading recent tickets...</div>
+                <div class="tracker-empty">Loading recent engineering tickets...</div>
               </div>
             </div>
           </div>
@@ -326,57 +455,95 @@
       </div>
     </section>
 
-    <!-- Understated Funding & Diabetes Research Note -->
+    <!-- Monograph Colophon: Open-Source Funding & Italian Diabetes Research Pledge -->
     <section class="section" id="donate">
-      <div class="wrap two-col-editorial">
-        <div class="editorial-text">
-          <h2 style="margin:0 0 12px;font-size:1.3rem;font-weight:600;color:var(--ink-strong)">Project Funding &amp; Research Pledge</h2>
+      <div class="wrap pledge-grid">
+        <div class="pledge-copy">
+          <div class="sec-eyebrow mono">04 — COLOPHON &amp; PLEDGE</div>
+          <h2>100% free software — transitioning hardware support to <em>diabetes research</em>.</h2>
           <p>
-            addioCable, IONIQ Tools, and Luce are free open-source software (GPL-3.0) with no paid tiers or locked features.
+            <strong>addioCable</strong>, <strong>IONIQ Tools</strong>, <strong>Luce</strong>, <strong>Gen5W Atlas</strong>,
+            and <strong>Gen5W VM Bench</strong> are free open-source software under GPL-3.0. There are no paid tiers,
+            telemetry servers, license keys, or locked features.
           </p>
           <p>
-            Voluntary contributions on Ko-fi currently cover test hardware, USB Wi-Fi chipsets, CAN interfaces, and build tooling.
-            Once the suite reaches full stability across supported Gen5W_L vehicles, donations go directly to an <strong>Italian Diabetes Research Lab</strong>.
+            Voluntary Ko-fi contributions currently fund test head units, 5 GHz USB Wi-Fi chipsets, and CAN-FD interfaces.
+            Once the suite reaches full steady-state across supported Gen5W_L vehicles, 100% of ongoing donations go
+            directly to an <strong>Italian Diabetes Research Lab</strong>.
           </p>
         </div>
 
-        <div class="editorial-aside">
-          <div style="font-weight:600;color:var(--ink-strong);margin-bottom:6px">Ko-fi Contribution</div>
-          <p style="margin:0 0 16px;font-size:0.84rem;color:var(--muted)">
-            One-time support via card, Apple Pay, or Google Pay. No Ko-fi account required.
+        <aside class="pledge-card">
+          <div class="pledge-card-kicker mono">VOLUNTARY CONTRIBUTION</div>
+          <div class="pledge-card-title">Support via Ko-fi</div>
+          <p>
+            One-time contribution via card, Apple Pay, or Google Pay. No Ko-fi account required.
           </p>
-          <a href="https://ko-fi.com/iannedev" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%">
-            Support on Ko-fi →
+          <a href="https://ko-fi.com/iannedev" target="_blank" rel="noopener" class="btn btn-primary btn-full">
+            Contribute on Ko-fi →
           </a>
-        </div>
+        </aside>
       </div>
     </section>
 
-    <!-- Technical Notes / FAQ -->
+    <!-- Technical Notes & Owner FAQ -->
     <section class="section" id="faq">
       <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <h2>Notes</h2>
-          </div>
+        <div class="sec-intro compact">
+          <div class="sec-eyebrow mono">05 — OWNER NOTES</div>
+          <h2>Technical Questions</h2>
         </div>
 
         <div class="faq-list">
           <details class="faq-row" open>
-            <summary>Does this modify factory firmware partitions?</summary>
-            <p>No. Files reside under <code>/rw_data</code> and bind in RAM during boot. Factory system partitions remain read-only and untouched; running the Uninstall USB stick removes all files and reboots back to stock.</p>
+            <summary>Does installing modify factory firmware partitions or block dealer updates?</summary>
+            <p>
+              No. All files live under <code>/rw_data</code> and layer into RAM at boot via Linux bind-mounts. The
+              read-only factory root filesystem is never altered. Running the <strong>Factory Uninstall</strong> USB stick
+              removes all user-space files and returns the head unit to 100% stock, and any future Hyundai/Kia/Genesis
+              USB firmware update overwrites system state cleanly.
+            </p>
           </details>
+
           <details class="faq-row">
-            <summary>Prerequisites on the car</summary>
-            <p>Requires a Linux <strong>Gen5W_L</strong> infotainment unit (Software Version containing <code>S5W_L</code> and ending in <code>260128</code> or <code>260820</code>, plus <code>260319</code> on the Beta track) with an existing USB payload runner such as ERIS or SINON. Newer ccNC units and older Android-based Gen5W units are separate platforms and are refused safely by preflight.</p>
+            <summary>Which infotainment units and firmware versions are supported?</summary>
+            <p>
+              Linux <strong>Gen5W_L</strong> units whose Software Version contains <code>S5W_L</code> and ends in
+              <code>260128</code> or <code>260820</code> (plus <code>260319</code> on the Beta track for Kia Sportage NQ5),
+              with an existing USB payload runner such as <strong>ERIS</strong> or <strong>SINON</strong>. Newer ccNC
+              cockpits and older Android-based Gen5W units are different architectures and are safely refused by
+              <code>preflight.sh</code> without touching anything.
+            </p>
           </details>
+
           <details class="faq-row">
-            <summary>Stable vs. Beta release tracks</summary>
-            <p>Because every update requires a USB walk to the car, the Stable track only moves for important fixes and consolidated batches. The Beta track carries major UI previews (such as <code>v2.9.0-beta1</code>) and new firmware hashes awaiting road-test confirmation. Updating between tracks preserves paired phones and settings.</p>
+            <summary>Why do non-Wi-Fi Kia EV6 units need an unpowered USB 2.0 hub?</summary>
+            <p>
+              Wi-Fi-less EV6 head units lack an internal Broadcom Wi-Fi chip, so <code>addioCable</code> loads a pinned
+              5 GHz USB Wi-Fi driver for adapters like the TP-Link Archer T3U or T2U. Placing a compact unpowered USB 2.0
+              hub between the EV6's front data port and the adapter isolates the Gen5W USB host controller's high-speed
+              negotiation quirks so the Realtek radio enumerates reliably on every cold boot.
+            </p>
           </details>
+
           <details class="faq-row">
-            <summary>Does the USB stick stay plugged in while driving?</summary>
-            <p>No. The USB stick is only used for ~20 seconds during installation or updates. The sole exception is non-Wi-Fi Kia EV6 trims, where a supported 5 GHz USB Wi-Fi adapter remains connected through an unpowered USB 2.0 data hub.</p>
+            <summary>How do I export diagnostic logs after a drive?</summary>
+            <p>
+              Either open <strong>IONIQ Control → Tools &amp; Logs → Export All to USB</strong> on the touchscreen (~15
+              seconds, no reboot), use the dedicated <strong>Collect Diagnostic Logs</strong> USB package, or simply
+              re-insert your existing install USB stick after a drive — when the same version is already installed, it
+              exports fresh redacted logs without re-flashing.
+            </p>
+          </details>
+
+          <details class="faq-row">
+            <summary>When should I choose Stable vs. Beta?</summary>
+            <p>
+              Because every update takes a walk to the car with a USB stick, <strong>Stable</strong> only updates for
+              consolidated batches and important fixes. Choose <strong>Beta</strong> if you want the latest
+              <code>v2.9.0</code> interface refinements, Genesis theme support, or newly added vehicle/firmware profiles.
+              Switching between tracks preserves your paired phones and settings.
+            </p>
           </details>
         </div>
       </div>
@@ -385,15 +552,44 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>LocalPaperAI · GPL-3.0-or-later · Independent project, unaffiliated with Hyundai, Kia, Genesis, Apple, or Google.</span>
-      <div class="footer-links">
+      <div class="footer-copy">
+        <strong>LocalPaperAI</strong> · GPL-3.0-or-later · Independent open-source engineering project, unaffiliated with Hyundai, Kia, Genesis, Apple, or Google.
+      </div>
+      <div class="footer-links mono">
         <a href="https://github.com/LocalPaperAI/addioCable-HyundaiCarplay" target="_blank" rel="noopener">addioCable</a>
         <a href="https://github.com/LocalPaperAI/ioniqApp" target="_blank" rel="noopener">ioniqApp</a>
         <a href="https://github.com/LocalPaperAI/luce" target="_blank" rel="noopener">luce</a>
+        <a href="https://github.com/LocalPaperAI/gen5w-atlas" target="_blank" rel="noopener">gen5w-atlas</a>
+        <a href="https://github.com/LocalPaperAI/gen5w-vm-bench" target="_blank" rel="noopener">gen5w-vm-bench</a>
         <a href="https://ko-fi.com/iannedev" target="_blank" rel="noopener">Ko-fi</a>
       </div>
     </div>
   </footer>
+
+  <!-- Persistent Bottom USB Quick-Flash Dock (Option 4 signature) -->
+  <div class="quick-dock" role="region" aria-label="Quick USB download dock">
+    <div class="dock-inner">
+      <div class="dock-segment">
+        <span class="dock-dot"></span>
+        <span class="dock-car" id="dock-car-name">Hyundai IONIQ 6</span>
+        <span class="dock-meta mono" id="dock-car-meta">260128 / 260820</span>
+      </div>
+
+      <span class="dock-sep" aria-hidden="true">·</span>
+
+      <a href="#download" class="dock-pkg" id="dock-pkg-name" title="Change USB package">All-in-One Bundle</a>
+
+      <div class="dock-track" role="group" aria-label="Quick release track">
+        <button type="button" class="dock-ch active" data-channel="stable" id="dock-ch-stable">Stable</button>
+        <button type="button" class="dock-ch" data-channel="beta" id="dock-ch-beta">Beta</button>
+      </div>
+
+      <a id="dock-dl-btn" href="https://github.com/LocalPaperAI/addioCable-HyundaiCarplay/releases/latest/download/IONIQ-AIO-USB-Install.zip" class="dock-cta">
+        <span class="mono">↓</span>
+        <span id="dock-dl-label">Download USB Zip</span>
+      </a>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
