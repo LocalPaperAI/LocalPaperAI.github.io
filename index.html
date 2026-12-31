@@ -89,7 +89,7 @@
           <p class="hero-lead">
             Wireless CarPlay and Android Auto with cluster and AR-HUD directions, 800V fast-charger preconditioning,
             split-screen EV telemetry, and multi-zone ambient lighting. Installs from a regular USB stick in 20 seconds
-            with zero factory partitions modified.
+            with zero stock OEM binaries or UI files modified on disk.
           </p>
 
           <div class="quick-car-strip" aria-label="Choose your vehicle">
@@ -459,8 +459,8 @@
             <span class="sledger-v mono" id="ver-luce">v0.4.0</span>
           </div>
           <div class="sledger-item">
-            <span class="sledger-k">Partition safety</span>
-            <span class="sledger-v ok-text">Read-only rootfs untouched</span>
+            <span class="sledger-k">System safety</span>
+            <span class="sledger-v ok-text">Stock OEM binaries untouched</span>
           </div>
         </div>
 
@@ -587,7 +587,7 @@
                 </a>
               </div>
               <p>
-                Native Qt 5.4 touchscreen application mounted onto the factory Home grid with 9 languages and automatic
+                Native Qt 5.4 touchscreen application mounted onto the factory Home grid with 10 languages and automatic
                 Hyundai, Kia, and Genesis OEM Day and Night palettes.
               </p>
             </div>
@@ -676,9 +676,8 @@
               </svg>
             </summary>
             <p>
-              No. All files live under <code>/rw_data</code> and layer into RAM at boot via Linux bind-mounts. The
-              read-only factory root filesystem is never altered. Running the <strong>Factory Uninstall</strong> USB stick
-              removes all user-space files and returns the head unit to 100% stock, and any future Hyundai, Kia, or Genesis
+              No. All application binaries and data live under <code>/rw_data</code> and layer over stock binaries and QML in RAM at boot via Linux bind-mounts, with only small <code>systemd</code> boot unit files added to <code>/etc/systemd/system</code> (the same way SINON and ERIS hook boot). Stock OEM binaries, libraries, and UI files in <code>/app</code> and <code>/usr</code> are never patched on disk. Running the <strong>Factory Uninstall</strong> USB stick
+              removes those unit files and all <code>/rw_data</code> files to return the head unit to 100% stock, and any future Hyundai, Kia, or Genesis
               USB firmware update overwrites system state cleanly.
             </p>
           </details>
